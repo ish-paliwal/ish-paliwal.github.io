@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ishan Paliwal — ECE @ UT Austin</title>
   <meta name="description" content="Portfolio of Ishan Paliwal, an Electrical & Computer Engineering student at The University of Texas at Austin.">
-  <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230f7a3a'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23151515'/%3E%3Cg fill='%23e0b84a'%3E%3Crect x='11' y='4' width='2' height='5'/%3E%3Crect x='19' y='4' width='2' height='5'/%3E%3Crect x='11' y='23' width='2' height='5'/%3E%3Crect x='19' y='23' width='2' height='5'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#fbf0dc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23e8692c'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%233a2318'/%3E%3Cg fill='%23f3b23a'%3E%3Crect x='11' y='4' width='2' height='5'/%3E%3Crect x='19' y='4' width='2' height='5'/%3E%3Crect x='11' y='23' width='2' height='5'/%3E%3Crect x='19' y='23' width='2' height='5'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     document.documentElement.classList.add('js');
@@ -21,31 +21,59 @@
   <header class="topbar">
     <a class="home-btn" href="#top" aria-label="Back to top">IP</a>
     <nav class="topnav" aria-label="Sections">
-      <a href="#projects">PROJECTS</a>
-      <a href="#experience">EXPERIENCE</a>
-      <a href="#skills">SKILLS</a>
-      <a href="#about">ABOUT</a>
-      <a href="#contact">CONTACT</a>
+      <a href="#projects"><span class="ico" aria-hidden="true">▣</span>PROJECTS</a>
+      <a href="#experience"><span class="ico" aria-hidden="true">≡</span>EXPERIENCE</a>
+      <a href="#skills"><span class="ico" aria-hidden="true">⚙</span>SKILLS</a>
+      <a href="#about"><span class="ico" aria-hidden="true">ⓘ</span>ABOUT</a>
+      <a href="#contact"><span class="ico" aria-hidden="true">✉</span>CONTACT</a>
     </nav>
   </header>
 
   <main>
-    <!-- HERO: name, tagline, intro, portrait -->
+    <!-- HERO: banner window, intro, portrait + terminal -->
     <section class="hero" id="top" aria-label="Introduction">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 class="name"><span>ISHAN</span><span>PALIWAL</span></h1>
-          <p class="tagline" id="tagline"></p>
-          <div class="bio" id="bio"></div>
-          <div class="hero-cta">
-            <a class="btn btn--primary" href="#projects">VIEW PROJECTS</a>
-            <a class="btn" id="resume-btn" href="#contact">VIEW RESUME</a>
+      <div class="wrap">
+        <div class="banner window">
+          <div class="win-bar"><span class="win-title">ISHAN_PALIWAL.EXE</span><span class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+          <div class="win-body banner-body">
+            <span class="banner-badge" aria-hidden="true">⚡</span>
+            <div>
+              <p class="banner-title">ISHAN PALIWAL • ENGINEERING PORTFOLIO • UT AUSTIN</p>
+              <p>USER: ISHAN PALIWAL // ECE @ UT AUSTIN // CLASS OF <span id="grad">2029</span> // AUSTIN, TX</p>
+            </div>
           </div>
         </div>
 
-        <figure class="portrait">
-          <img src="media/portrait.jpg" width="1000" height="1191" alt="Ishan Paliwal smiling, wearing a navy suit jacket over a light blue collared shirt" fetchpriority="high">
-        </figure>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="name"><span>ISHAN</span><span>PALIWAL</span></h1>
+            <p class="tagline" id="tagline"></p>
+            <div class="bio" id="bio"></div>
+            <div class="hero-cta">
+              <a class="btn btn--primary" href="#projects">VIEW PROJECTS</a>
+              <a class="btn" id="resume-btn" href="#contact">VIEW RESUME</a>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <figure class="portrait window">
+              <div class="win-bar win-bar--teal"><span class="win-title">portrait.jpg [ACTIVE]</span><span class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+              <div class="win-body portrait-body">
+                <img src="media/portrait.jpg" width="1000" height="1191" alt="Ishan Paliwal smiling, wearing a navy suit jacket over a light blue collared shirt" fetchpriority="high">
+              </div>
+            </figure>
+
+            <div class="terminal window" aria-label="Terminal">
+              <div class="win-bar"><span class="win-title">SYS_TERMINAL // bash</span><span class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+              <pre class="win-body term-body"><span class="pr">$</span> whoami
+ishan — hardware + software
+<span class="pr">$</span> make portfolio
+compiling projects... <b>OK</b>
+linking pcb + fpga + code... <b>SUCCESS</b>
+<span class="pr">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+            </div>
+          </div>
+        </div>
       </div>
 
       <a class="scroll-down" href="#projects" aria-label="Scroll to projects">SCROLL_DOWN <span aria-hidden="true"></span></a>
@@ -55,7 +83,7 @@
     <section class="section" id="projects" aria-labelledby="h-projects">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-meta">SECT: A-02 // NET: PROJECTS</p>
+          <p class="sec-meta">EXPLORER // root/ishan/projects/</p>
           <h2 id="h-projects">PROJECTS</h2>
         </header>
         <div class="cards" id="projects-list"></div>
@@ -66,7 +94,7 @@
     <section class="section" id="experience" aria-labelledby="h-experience">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-meta">SECT: A-03 // NET: EXPERIENCE</p>
+          <p class="sec-meta">BUILD_LOGS // root/ishan/experience.log</p>
           <h2 id="h-experience">EXPERIENCE</h2>
         </header>
         <div class="timeline" id="experience-list"></div>
@@ -77,7 +105,7 @@
     <section class="section" id="skills" aria-labelledby="h-skills">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-meta">SECT: A-04 // NET: SKILLS</p>
+          <p class="sec-meta">TOOLBOX // root/ishan/skills/</p>
           <h2 id="h-skills">SKILLS</h2>
         </header>
         <div class="bom-grid" id="skills-list"></div>
@@ -88,16 +116,17 @@
     <section class="section" id="about" aria-labelledby="h-about">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-meta">SECT: A-05 // NET: ABOUT + CONTACT</p>
+          <p class="sec-meta">SYSTEM_INFO // root/ishan/about.txt</p>
           <h2 id="h-about">ABOUT</h2>
         </header>
         <div class="about-grid">
-          <div class="about-l reveal">
+          <div class="about-l window reveal">
+            <div class="win-bar"><span class="win-title">SPEC_SHEET.TXT</span><span class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
             <dl class="spec" id="spec"></dl>
           </div>
-          <div class="about-r reveal" id="contact">
-            <h3 class="sub-h">CONTACT</h3>
-            <div class="contact-list" id="contact-list"></div>
+          <div class="about-r window reveal" id="contact">
+            <div class="win-bar win-bar--teal"><h3 class="win-title">CONTACT.EXE</h3><span class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+            <div class="win-body contact-list" id="contact-list"></div>
           </div>
         </div>
       </div>
@@ -106,7 +135,7 @@
 
   <footer class="footer">
     <div class="wrap footer-row">
-      <p>© <span id="year">2026</span> ISHAN PALIWAL</p>
+      <p class="status"><span class="led" aria-hidden="true"></span>STATUS: COMPILED SUCCESSFULLY • © <span id="year">2026</span> ISHAN PALIWAL • CONNECTED TO AUSTIN, TX</p>
       <p class="footer-credit">Built with Claude</p>
       <a href="#top">BACK TO TOP ↑</a>
     </div>

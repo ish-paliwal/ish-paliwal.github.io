@@ -5,7 +5,7 @@
 */
 window.SITE = {
   // Hero tag box (shown uppercase, after a "// ")
-  tagline: "ECE @ UT AUSTIN — CREATING AT THE BOUNDARY BETWEEN HARDWARE DESIGN AND SOFTWARE ARCHITECTURE.",
+  tagline: "Creating at the boundary between hardware and software",
 
   projects: [
     {
@@ -64,16 +64,16 @@ window.SITE = {
       ["NAME", "Ishan Paliwal"],
       ["SCHOOL", "The University of Texas at Austin"],
       ["MAJOR", "Electrical & Computer Engineering"],
-      ["GRAD", "2030"],
+      ["GRAD", "2029"],
       ["BASE", "Austin, TX"]
     ]
   },
 
   contact: [
-    { label: "EMAIL",    text: "ish.paliwal@gmail.com", href: "mailto:ish.paliwal@gmail.com" },
-    { label: "UT EMAIL", text: "ish.paliwal@utexas.edu", href: "mailto:ish.paliwal@utexas.edu" },
+    { label: "EMAIL",    text: "ish.paliwal@gmail.com", href: "mailto:ish.paliwal@gmail.com?subject=Hello%20from%20your%20website" },
+    { label: "UT EMAIL", text: "ish.paliwal@utexas.edu", href: "mailto:ish.paliwal@utexas.edu?subject=Hello%20from%20your%20website" },
     { label: "GITHUB",   text: "GITHUB.COM/ISH-PALIWAL", href: "https://github.com/ish-paliwal" },
     { label: "LINKEDIN", text: "LINKEDIN.COM/IN/ISHAN-PALIWAL", href: "https://linkedin.com/in/ishan-paliwal/" },
-    { label: "RESUME",   text: "RESUME", href: "https://www.overleaf.com/read/nrcwpxstrpsr#07f22e" }
+    { label: "RESUME",   text: "RESUME", href: "media/Ishan_Paliwal_Resume.pdf" }
   ]
 };

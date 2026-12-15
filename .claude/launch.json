@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "site",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5199", "--directory", "C:\\Users\\ishan\\projects\\ish-paliwal.github.io"],
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5199", "--directory", "/Users/ishan/Projects/ish-paliwal.github.io"],
       "port": 5199
     }
   ]

@@ -16,7 +16,8 @@
   }
   function $(id) { return document.getElementById(id); }
   function pad(n) { return String(n).padStart(2, '0'); }
-  function isExternal(href) { return /^https?:/.test(href); }
+  // web pages and PDFs open in a new tab; mailto: stays in place so the mail app opens
+  function isExternal(href) { return /^https?:/.test(href) || /\.pdf($|[?#])/i.test(href); }
   function extLink(cls, href) {
     var a = h('a', { class: cls, href: href });
     if (isExternal(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }

@@ -70,10 +70,10 @@ window.SITE = {
   },
 
   contact: [
-    { label: "EMAIL",    text: "ish.paliwal@gmail.com", href: "mailto:ish.paliwal@gmail.com" },
-    { label: "UT EMAIL", text: "ish.paliwal@utexas.edu", href: "mailto:ish.paliwal@utexas.edu" },
+    { label: "EMAIL",    text: "ish.paliwal@gmail.com", href: "mailto:ish.paliwal@gmail.com?subject=Hello%20from%20your%20website" },
+    { label: "UT EMAIL", text: "ish.paliwal@utexas.edu", href: "mailto:ish.paliwal@utexas.edu?subject=Hello%20from%20your%20website" },
     { label: "GITHUB",   text: "GITHUB.COM/ISH-PALIWAL", href: "https://github.com/ish-paliwal" },
     { label: "LINKEDIN", text: "LINKEDIN.COM/IN/ISHAN-PALIWAL", href: "https://linkedin.com/in/ishan-paliwal/" },
-    { label: "RESUME",   text: "RESUME", href: "https://www.overleaf.com/read/nrcwpxstrpsr#07f22e" }
+    { label: "RESUME",   text: "RESUME", href: "media/Ishan_Paliwal_Resume.pdf" }
   ]
 };

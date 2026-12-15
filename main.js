@@ -22,6 +22,44 @@
     if (isExternal(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     return a;
   }
+  /* retro window title bar: title + decorative _ □ × buttons */
+  function winBar(title, tag, mod) {
+    return h('div', { class: 'win-bar' + (mod ? ' win-bar--' + mod : '') }, [
+      h(tag || 'span', { class: 'win-title', text: title }),
+      h('span', { class: 'win-ctrls', 'aria-hidden': 'true' }, ['_', '□', '×'].map(function (c) { return h('span', { text: c }); }))
+    ]);
+  }
+  function fileName(s) { return s.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').toLowerCase(); }
+  var tints = ['', 'teal', 'mustard', 'brick'];
+
+  /* blueprint "CAD viewer" strip: a generic chip drawing on a blue grid */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs) {
+    var el = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+  function blueprint(p, n) {
+    var g = svg('svg', { viewBox: '0 0 200 110', class: 'bp-art', 'aria-hidden': 'true' });
+    g.appendChild(svg('rect', { x: 70, y: 25, width: 60, height: 60, rx: 4 }));
+    g.appendChild(svg('circle', { cx: 80, cy: 35, r: 3 }));
+    for (var i = 0; i < 5; i++) {
+      var o = 32 + i * 11.5;
+      g.appendChild(svg('line', { x1: 60, y1: o, x2: 70, y2: o }));
+      g.appendChild(svg('line', { x1: 130, y1: o, x2: 140, y2: o }));
+      g.appendChild(svg('line', { x1: o + 38, y1: 15, x2: o + 38, y2: 25 }));
+      g.appendChild(svg('line', { x1: o + 38, y1: 85, x2: o + 38, y2: 95 }));
+    }
+    // dimension line
+    g.appendChild(svg('path', { d: 'M70 104 H130 M70 100 V108 M130 100 V108', class: 'dim' }));
+    var specs = [['REV', String.fromCharCode(65 + n)], ['STATUS', 'WIP'], ['FILE', p.id]];
+    return h('div', { class: 'blueprint' }, [
+      g,
+      h('dl', { class: 'bp-spec' }, specs.map(function (r) { return h('div', {}, [h('dt', { text: r[0] + ':' }), h('dd', { text: r[1] })]); })),
+      h('span', { class: 'bp-tools', 'aria-hidden': 'true', text: '⟳ ROTATE  ⌕ ZOOM  ▦ WIREFRAME' })
+    ]);
+  }
+
   function frag(list, fn) {
     var f = document.createDocumentFragment();
     list.forEach(function (x) { f.appendChild(fn(x)); });
@@ -42,31 +80,40 @@
 
   /* ── content sections ── */
   $('projects-list').appendChild(frag(S.projects, function (p) {
-    return h('article', { class: 'card reveal' }, [
-      h('div', { class: 'card-top' }, [h('span', { text: p.id }), h('span', { text: p.year })]),
-      h('h3', { text: p.title }),
-      h('p', { text: p.desc }),
-      h('ul', { class: 'chips', 'aria-label': 'Tech stack' }, p.stack.map(function (s) { return h('li', { text: s }); })),
-      h('div', { class: 'links' }, p.links.map(function (l) {
-        if (!l.href) return h('span', { class: 'off', title: 'Link coming soon', text: l.label + ' (SOON)' });
-        var a = extLink('', l.href); a.textContent = l.label + ' ↗'; return a;
-      }))
+    var n = S.projects.indexOf(p);
+    return h('article', { class: 'card window reveal' }, [
+      winBar(p.id.toLowerCase() + '.cad', 'span', tints[n % 3]),
+      blueprint(p, n),
+      h('div', { class: 'win-body card-body' }, [
+        h('p', { class: 'card-meta' }, [h('span', { text: 'PROJECT_FILE' }), h('span', { text: 'YEAR: ' + p.year })]),
+        h('h3', { text: p.title }),
+        h('p', { class: 'card-desc', text: p.desc }),
+        h('ul', { class: 'chips', 'aria-label': 'Tech stack' }, p.stack.map(function (s) { return h('li', { text: s }); })),
+        h('div', { class: 'links' }, p.links.map(function (l) {
+          if (!l.href) return h('span', { class: 'off', title: 'Link coming soon', text: l.label + ' (SOON)' });
+          var a = extLink('', l.href); a.textContent = l.label + ' ↗'; return a;
+        }))
+      ])
     ]);
   }));
 
   $('experience-list').appendChild(frag(S.experience, function (e) {
-    return h('article', { class: 'job reveal' }, [
-      h('p', { class: 'job-dates', text: e.dates }),
-      h('div', {}, [
-        h('h3', {}, [e.role, h('span', { text: ' @ ' + e.org })]),
-        h('ul', {}, e.bullets.map(function (b) { return h('li', { text: b }); }))
+    return h('article', { class: 'job-win window reveal' }, [
+      winBar(fileName(e.org) + '.log', 'span', 'teal'),
+      h('div', { class: 'win-body job' }, [
+        h('p', { class: 'job-dates', text: e.dates }),
+        h('div', {}, [
+          h('h3', {}, [e.role, h('span', { text: ' @ ' + e.org })]),
+          h('ul', {}, e.bullets.map(function (b) { return h('li', { text: b }); }))
+        ])
       ])
     ]);
   }));
 
   $('skills-list').appendChild(frag(S.skills, function (g) {
-    return h('section', { class: 'bom reveal' }, [
-      h('h3', { text: g.group }),
+    var n = S.skills.indexOf(g);
+    return h('section', { class: 'bom window reveal' }, [
+      winBar(g.group, 'h3', tints[n % 4]),
       h('ul', {}, g.items.map(function (it, i) {
         return h('li', {}, [h('span', { class: 'ref', text: g.prefix + pad(i + 1) }), h('span', { text: it })]);
       }))
@@ -85,6 +132,8 @@
   }));
 
   $('year').textContent = new Date().getFullYear();
+  var grad = S.about.spec.filter(function (r) { return r[0] === 'GRAD'; })[0];
+  if (grad) $('grad').textContent = grad[1];
 
   /* ── reveal on scroll ── */
   var items = document.querySelectorAll('.reveal');

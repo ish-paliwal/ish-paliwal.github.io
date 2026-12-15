@@ -5,7 +5,7 @@
 */
 window.SITE = {
   // Hero tag box (shown uppercase, after a "// ")
-  tagline: "ECE @ UT AUSTIN — CREATING AT THE BOUNDARY BETWEEN HARDWARE DESIGN AND SOFTWARE ARCHITECTURE.",
+  tagline: "Creating at the boundary between hardware and software",
 
   projects: [
     {
@@ -64,7 +64,7 @@ window.SITE = {
       ["NAME", "Ishan Paliwal"],
       ["SCHOOL", "The University of Texas at Austin"],
       ["MAJOR", "Electrical & Computer Engineering"],
-      ["GRAD", "2030"],
+      ["GRAD", "2029"],
       ["BASE", "Austin, TX"]
     ]
   },

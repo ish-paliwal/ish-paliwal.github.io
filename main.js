@@ -53,7 +53,7 @@
     }
     // dimension line
     g.appendChild(svg('path', { d: 'M70 104 H130 M70 100 V108 M130 100 V108', class: 'dim' }));
-    var specs = [['REV', String.fromCharCode(65 + n)], ['STATUS', 'WIP'], ['FILE', p.id]];
+    var specs = [['REV', String.fromCharCode(65 + n)], ['STATUS', p.status || 'WIP'], ['FILE', p.id]];
     return h('div', { class: 'blueprint' }, [
       g,
       h('dl', { class: 'bp-spec' }, specs.map(function (r) { return h('div', {}, [h('dt', { text: r[0] + ':' }), h('dd', { text: r[1] })]); })),
@@ -86,14 +86,15 @@
       winBar(p.id.toLowerCase() + '.cad', 'span', tints[n % 3]),
       blueprint(p, n),
       h('div', { class: 'win-body card-body' }, [
-        h('p', { class: 'card-meta' }, [h('span', { text: 'PROJECT_FILE' }), h('span', { text: 'YEAR: ' + p.year })]),
+        h('p', { class: 'card-meta' }, [h('span', { text: p.type || 'PROJECT_FILE' }), h('span', { text: p.year })]),
         h('h3', { text: p.title }),
         h('p', { class: 'card-desc', text: p.desc }),
+        p.bullets && p.bullets.length ? h('ul', { class: 'card-points' }, p.bullets.map(function (b) { return h('li', { text: b }); })) : null,
         h('ul', { class: 'chips', 'aria-label': 'Tech stack' }, p.stack.map(function (s) { return h('li', { text: s }); })),
-        h('div', { class: 'links' }, p.links.map(function (l) {
+        (p.links || []).length ? h('div', { class: 'links' }, p.links.map(function (l) {
           if (!l.href) return h('span', { class: 'off', title: 'Link coming soon', text: l.label + ' (SOON)' });
           var a = extLink('', l.href); a.textContent = l.label + ' ↗'; return a;
-        }))
+        })) : null
       ])
     ]);
   }));

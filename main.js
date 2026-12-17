@@ -137,6 +137,18 @@
   var grad = S.about.spec.filter(function (r) { return r[0] === 'GRAD'; })[0];
   if (grad) $('grad').textContent = grad[1];
 
+  /* ── phone menu: toggle, close on pick / Escape / tap outside ── */
+  var bar = document.querySelector('.topbar');
+  var menuBtn = bar.querySelector('.menu-btn');
+  function setMenu(open) {
+    bar.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!bar.classList.contains('open')); });
+  bar.querySelectorAll('.topnav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setMenu(false); });
+
   /* ── reveal on scroll ── */
   var items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {

@@ -31,7 +31,7 @@
 
 /* ───────── Base ───────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 body {
   margin: 0;
   background-color: var(--bg);
@@ -126,7 +126,7 @@ ul, ol { list-style: none; }
 .topnav { display: none; gap: 6px; }
 .topnav a {
   display: flex; align-items: center; gap: 7px;
-  text-decoration: none; padding: 8px 12px; border-radius: 999px;
+  min-height: 44px; text-decoration: none; padding: 8px 12px; border-radius: 999px;
   border: 2px solid transparent; transition: background .15s, border-color .15s, transform .15s;
 }
 .topnav .ico { color: var(--orange); font-size: 14px; }
@@ -135,6 +135,33 @@ ul, ol { list-style: none; }
 }
 .topnav a:hover .ico { color: var(--ink); }
 @media (min-width: 760px) { .topnav { display: flex; } }
+
+/* phone menu: a small retro window that drops down under the header */
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  background: var(--paper); color: var(--ink); cursor: pointer;
+  border: var(--line) solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
+  font: 700 13px/1 var(--mono); letter-spacing: .06em;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-btn span { font-size: 16px; color: var(--orange); }
+.topbar.open .menu-btn { background: var(--mustard); }
+@media (min-width: 760px) { .menu-btn { display: none; } }
+@media (max-width: 759px) {
+  .topbar.open .topnav {
+    display: flex; flex-direction: column; gap: 2px;
+    position: absolute; top: calc(100% + 22px); right: var(--gutter); min-width: 230px;
+    padding: 0 8px 8px; background: var(--paper);
+    border: var(--line) solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .topbar.open .topnav::before {
+    content: 'NAV.EXE'; margin: 0 -8px 6px; padding: 8px 12px;
+    background: var(--navy); color: var(--paper); border-bottom: var(--line) solid var(--ink);
+    font-size: 12px; letter-spacing: .04em;
+  }
+  .topbar.open .topnav a { min-height: 44px; padding: 0 12px; font-size: 14px; border-radius: 10px; }
+}
 
 /* ───────── Hero ───────── */
 .hero {
@@ -245,7 +272,7 @@ ul, ol { list-style: none; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .scroll-down {
-  position: absolute; right: var(--gutter); bottom: 24px;
+  position: absolute; right: var(--gutter); bottom: 12px; min-height: 44px;
   display: flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .1em;
   text-decoration: none; color: var(--muted);
@@ -283,7 +310,10 @@ ul, ol { list-style: none; }
   font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--muted);
 }
 .card h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.05; text-transform: uppercase; }
-.card-desc { flex: 1; color: var(--muted); }
+.card-desc { color: var(--ink); font-weight: 500; }
+.card-points { flex: 1; display: grid; gap: 6px; align-content: start; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.card-points li { position: relative; padding-left: 22px; }
+.card-points li::before { content: '★'; position: absolute; left: 0; color: var(--orange); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li {
   padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px;
@@ -381,7 +411,7 @@ a.contact-row:hover small, a.contact-row:focus-visible small { color: var(--pape
 }
 .footer::before { top: 0; }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.status { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.status { display: flex; align-items: center; gap: 10px; color: var(--ink); line-height: 1.5; }
 .led {
   flex: none; width: 12px; height: 12px; border-radius: 50%;
   background: var(--teal); border: 2px solid var(--ink);
@@ -389,8 +419,26 @@ a.contact-row:hover small, a.contact-row:focus-visible small { color: var(--pape
 }
 @keyframes pulse { 50% { background: #7fd3c5; } }
 .footer-credit { color: var(--ink); }
-.footer a { text-decoration: none; padding: 10px 0; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer a:hover { color: var(--orange); }
+
+/* Narrow phones: contact rows stack the label over the address so nothing breaks mid-word */
+@media (max-width: 480px) {
+  .contact-row { flex-direction: column-reverse; align-items: flex-start; gap: 2px; border-radius: 16px; padding: 10px 16px; }
+  .contact-row span { font-size: 14px; }
+  .footer-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* Touch screens: no sticky hover tilts after a tap (colors still change) */
+@media (hover: none) {
+  .home-btn:hover, .topnav a:hover, .portrait:hover img, .card:hover, .job-win:hover, .bom:hover,
+  .btn:hover, a.contact-row:hover { transform: none; }
+  .card:hover, .job-win:hover { box-shadow: var(--shadow); }
+  .card:hover .bp-art { rotate: none; }
+  .btn:hover { box-shadow: 4px 4px 0 var(--ink); }
+  a.contact-row:hover { box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+}
 
 /* ───────── Motion ───────── */
 .js .reveal { opacity: 0; translate: 0 24px; rotate: -1deg; transition: opacity .6s ease, translate .6s cubic-bezier(.3, 1.4, .5, 1), rotate .6s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s; }

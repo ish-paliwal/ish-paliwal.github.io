@@ -7,30 +7,39 @@ window.SITE = {
   // Hero tag box (shown uppercase, after a "// ")
   tagline: "Creating at the boundary between hardware and software",
 
+  // type = small label on the card; status shows in the blueprint box; bullets are optional highlights.
+  // Leave links as [] (or a link's href as "") until there's something to point to.
   projects: [
     {
       id: "PRJ-01",
-      title: "PROJECT NAME 01",
-      year: "20XX",
-      desc: "PLACEHOLDER — One line on what it does and why it's interesting.",
-      stack: ["[STACK]", "[GOES]", "[HERE]"],
-      links: [{ label: "SOURCE", href: "" }, { label: "WRITE-UP", href: "" }]
+      title: "Raspberry Pi Controlled Car",
+      type: "PERSONAL PROJECT",
+      year: "2024 – 2025",
+      status: "COMPLETE",
+      desc: "A remote-controlled car driven by a Raspberry Pi, with a live camera feed over the web and an offline joystick controller.",
+      bullets: [
+        "Raspberry Pi + L298N motor controller driving two DC motors",
+        "Python Flask web server streaming camera footage for remote control",
+        "HC-SR04 ultrasonic sensor with a custom voltage divider for object detection",
+        "nRF24L01 2.4 GHz link to an Arduino joystick: low-latency offline control, ~10 m range"
+      ],
+      stack: ["Raspberry Pi", "Python", "Flask", "Arduino"],
+      links: []
     },
     {
       id: "PRJ-02",
-      title: "PROJECT NAME 02",
-      year: "20XX",
-      desc: "PLACEHOLDER — One line on what it does and why it's interesting.",
-      stack: ["[STACK]", "[GOES]", "[HERE]"],
-      links: [{ label: "SOURCE", href: "" }]
-    },
-    {
-      id: "PRJ-03",
-      title: "PROJECT NAME 03",
-      year: "20XX",
-      desc: "PLACEHOLDER — One line on what it does and why it's interesting.",
-      stack: ["[STACK]", "[GOES]", "[HERE]"],
-      links: [{ label: "DEMO", href: "" }]
+      title: "Buck Converter PCB",
+      type: "ECE 402 COURSE PROJECT",
+      year: "2026",
+      status: "COMPLETE",
+      desc: "Designed the schematic for and assembled a buck converter PCB, then characterized it on the bench.",
+      bullets: [
+        "MOSFET power stage, gate driver, LC filter, and op-amp circuit",
+        "Recorded switching and output waveforms at 50–100 kHz across PWM duty cycles",
+        "Tested op-amp operation at 5 V and 16 V inputs; calculated load currents from amplifier measurements"
+      ],
+      stack: ["PCB design", "Power electronics", "MOSFET", "Op-amp"],
+      links: []
     }
   ],
 
@@ -49,10 +58,10 @@ window.SITE = {
 
   // Shown as a bill of materials. prefix = reference designator letter.
   skills: [
-    { group: "LANGUAGES", prefix: "L", items: ["[ADD SKILL]", "[ADD SKILL]", "[ADD SKILL]"] },
-    { group: "HARDWARE & EDA", prefix: "H", items: ["PCB design", "Design validation", "Embedded systems", "FPGAs"] },
-    { group: "LAB & TEST GEAR", prefix: "T", items: ["[ADD SKILL]", "[ADD SKILL]", "[ADD SKILL]"] },
-    { group: "SOFTWARE & TOOLS", prefix: "S", items: ["[ADD SKILL]", "[ADD SKILL]", "[ADD SKILL]"] }
+    { group: "PROGRAMMING", prefix: "P", items: ["Assembly", "Python", "R", "SQL", "SystemVerilog"] },
+    { group: "DATA ANALYSIS", prefix: "D", items: ["Power BI", "Tableau", "Excel", "VBA"] },
+    { group: "ENGINEERING", prefix: "E", items: ["CAD", "Soldering", "KiCAD", "SPICE"] },
+    { group: "BUILD & FAB", prefix: "B", items: ["Raspberry Pi", "Arduino", "PCB assembly", "Manual lathe & bandsaw", "CNC machining"] }
   ],
 
   about: {

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System — Minimal Dark</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--fw-regular) var(--text-base)/var(--lh-body) var(--font-sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--color-border-strong);transition:color var(--dur-fast) var(--ease),text-decoration-color var(--dur-fast) var(--ease)}
+a:hover{color:var(--color-heading);text-decoration-color:var(--color-focus)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:2px}
+::selection{background:var(--color-selection)}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* shell */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--color-bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:var(--hairline)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.bar nav{display:flex;gap:4px;font-size:var(--text-sm)}
+.bar nav a{padding:12px;text-decoration:none;color:var(--color-text-muted)}
+.bar nav a:hover{color:var(--color-heading)}
+.mark{display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;text-decoration:none;font-weight:var(--fw-medium);font-size:var(--text-sm);color:var(--color-heading)}
+@media(max-width:640px){.bar nav a:nth-child(n+4){display:none}}
+
+.doc{padding-block:var(--space-9)}
+.doc>.wrap>section{padding-block:var(--space-8);border-top:var(--hairline)}
+.doc>.wrap>section:first-child{border-top:0;padding-top:0}
+.eyebrow{font-size:var(--text-xs);letter-spacing:var(--track-meta);color:var(--color-text-faint);margin-bottom:var(--space-3)}
+.doc h1{font-size:var(--text-hero);line-height:var(--lh-tight);letter-spacing:var(--track-display);font-weight:var(--fw-medium);color:var(--color-heading)}
+.doc h2{font-size:var(--text-2xl);line-height:var(--lh-tight);letter-spacing:var(--track-display);font-weight:var(--fw-medium);color:var(--color-heading);margin-bottom:var(--space-5)}
+.doc h3{font-size:var(--text-sm);font-weight:var(--fw-medium);color:var(--color-heading);margin-bottom:var(--space-3)}
+.lead{font-size:var(--text-lg);color:var(--color-text-muted);max-width:var(--measure);margin-top:var(--space-5)}
+.sub{color:var(--color-text-muted);max-width:var(--measure);margin-bottom:var(--space-6)}
+code{font-family:var(--font-mono);font-size:.85em;color:var(--color-text);background:var(--color-surface-2);padding:2px 6px;border-radius:var(--radius-sm)}
+
+/* audit */
+.audit{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.audit>div{border:var(--hairline);border-radius:var(--radius-md);padding:var(--space-5);background:var(--color-surface)}
+.audit li{display:grid;grid-template-columns:1fr;gap:2px;padding-block:var(--space-3);border-top:var(--hairline);font-size:var(--text-sm);color:var(--color-text-muted)}
+.audit li:first-child{border-top:0}
+.audit b{font-weight:var(--fw-medium);color:var(--color-text)}
+.tag{font-size:var(--text-xs);color:var(--color-text-faint)}
+
+/* swatches */
+.swatches{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.sw{border:var(--hairline);border-radius:var(--radius-md);overflow:hidden;background:var(--color-surface)}
+.sw i{display:block;height:64px;border-bottom:var(--hairline)}
+.sw div{padding:var(--space-3);font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.5}
+.sw b{display:block;color:var(--color-text);font-weight:var(--fw-medium);font-size:var(--text-sm)}
+
+/* type */
+.type-row{display:grid;grid-template-columns:110px 1fr;gap:var(--space-5);align-items:baseline;padding-block:var(--space-4);border-top:var(--hairline)}
+.type-row small{font-size:var(--text-xs);color:var(--color-text-faint)}
+@media(max-width:560px){.type-row{grid-template-columns:1fr;gap:4px}}
+
+/* spacing */
+.sp{display:flex;align-items:center;gap:var(--space-4);padding-block:6px;font-size:var(--text-xs);color:var(--color-text-faint)}
+.sp span{width:56px}.sp i{display:block;height:8px;background:var(--color-border-strong);border-radius:2px}
+
+/* components */
+.demo{border:var(--hairline);border-radius:var(--radius-lg);padding:var(--space-6);background:var(--color-surface);display:grid;gap:var(--space-6)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-sm);font:var(--fw-medium) var(--text-sm)/1 var(--font-sans);text-decoration:none;cursor:pointer;border:1px solid var(--color-border-strong);background:transparent;color:var(--color-text);transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.btn:hover{background:var(--color-surface-2);border-color:var(--color-text-faint);color:var(--color-heading)}
+.btn--primary{background:var(--color-heading);border-color:var(--color-heading);color:var(--color-bg)}
+.btn--primary:hover{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+.btn--ghost{border-color:transparent;padding-inline:var(--space-3);color:var(--color-text-muted)}
+.chip{display:inline-block;padding:2px 10px;border:var(--hairline);border-radius:999px;font-size:var(--text-xs);color:var(--color-text-muted)}
+.card{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-5);border:var(--hairline);border-radius:var(--radius-md);background:var(--color-surface);text-decoration:none;color:inherit;transition:border-color var(--dur-base) var(--ease),background var(--dur-base) var(--ease)}
+.card:hover{border-color:var(--color-border-strong);background:var(--color-surface-2)}
+.card h3{font-size:var(--text-lg);margin:0;color:var(--color-heading)}
+.card p{font-size:var(--text-sm);color:var(--color-text-muted)}
+.card .meta{display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--color-text-faint)}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);min-height:52px;border-top:var(--hairline);text-decoration:none;font-size:var(--text-sm);transition:color var(--dur-fast)}
+.list a:last-child{border-bottom:var(--hairline)}
+.list small{color:var(--color-text-faint);font-size:var(--text-xs)}
+.list a:hover small{color:var(--color-text-muted)}
+.cards{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.job{display:grid;gap:var(--space-2) var(--space-6);padding-block:var(--space-5);border-top:var(--hairline)}
+@media(min-width:720px){.job{grid-template-columns:180px 1fr}}
+.job time{font-size:var(--text-xs);color:var(--color-text-faint);padding-top:4px}
+.job h3{font-size:var(--text-base);margin:0;color:var(--color-heading)}
+.job h3 span{color:var(--color-text-muted);font-weight:var(--fw-regular)}
+.job p{font-size:var(--text-sm);color:var(--color-text-muted);max-width:var(--measure);margin-top:var(--space-2)}
+
+/* full page mock */
+.mock{border:var(--hairline);border-radius:var(--radius-lg);background:var(--color-bg);padding:clamp(24px,5vw,64px);display:grid;gap:var(--space-9)}
+.mock .hero{display:grid;gap:var(--space-7);align-items:center}
+@media(min-width:760px){.mock .hero{grid-template-columns:1fr 200px}}
+.mock .hero img{width:100%;max-width:200px;aspect-ratio:1000/1191;object-fit:cover;border-radius:var(--radius-md);filter:grayscale(1) contrast(1.05);opacity:.92}
+.mock h1{font-size:var(--text-hero);line-height:var(--lh-tight);letter-spacing:var(--track-display);font-weight:var(--fw-medium);color:var(--color-heading)}
+.mock .sec h2{font-size:var(--text-xs);letter-spacing:var(--track-meta);font-weight:var(--fw-regular);color:var(--color-text-faint);margin-bottom:var(--space-5)}
+
+.reveal{opacity:0;transform:translateY(8px);transition:opacity var(--dur-reveal) var(--ease),transform var(--dur-reveal) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+footer{padding-block:var(--space-7);border-top:var(--hairline);font-size:var(--text-xs);color:var(--color-text-faint)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Back to top">IP</a>
+    <nav aria-label="Sections">
+      <a href="#audit">Audit</a><a href="#color">Color</a><a href="#type">Type</a>
+      <a href="#space">Space</a><a href="#components">Components</a><a href="#page">Page</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc" id="top">
+<div class="wrap">
+
+<section>
+  <p class="eyebrow">Design system · v1</p>
+  <h1>Minimal Dark</h1>
+  <p class="lead">One neutral ramp, one typeface, hairline borders, and almost no motion. Content carries the page; the interface stays out of the way.</p>
+</section>
+
+<section id="audit" class="reveal">
+  <p class="eyebrow">01 — Audit of current site</p>
+  <h2>Why it reads as “fun”</h2>
+  <p class="sub">Findings from <code>styles.css</code> and <code>index.html</code>. The site is well-built (semantic HTML, skip link, focus rings, reduced-motion support, 44px targets). The loudness comes from styling, not structure.</p>
+  <div class="audit">
+    <div>
+      <h3>Loud — remove</h3>
+      <ul>
+        <li><b>Giant 800-weight uppercase headlines</b><span>Name up to 210px, section titles up to 150px, all caps.</span></li>
+        <li><b>Visible grid background</b><span>64px graph-paper pattern behind everything.</span></li>
+        <li><b>Heavy rules</b><span>3px left bars, 2px hero rule, 1px black borders on every box.</span></li>
+        <li><b>Neo-brutalist hover</b><span>Cards jump −4px with a hard 6px offset shadow.</span></li>
+        <li><b>Engineering-theme jargon</b><span><code>SECT: A-02 // NET:</code>, <code>SCROLL_DOWN</code>, “bill of materials”, <code>L1/H2</code> ref designators.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Inconsistent — unify</h3>
+      <ul>
+        <li><b>Four caps/tracking styles</b><span>Letter-spacing ranges .04em–.14em across 8 components.</span></li>
+        <li><b>Four weights</b><span>400/500/700/800 mixed in one view.</span></li>
+        <li><b>Green accent + black + cream</b><span>Accent appears only on a few arrows and links; adds noise for little meaning.</span></li>
+        <li><b>Inverting contact rows</b><span>Full black fill on hover is jarring on a dark theme.</span></li>
+        <li><b>Raw values in CSS</b><span>Hard-coded px/rgba throughout; no spacing scale.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Keep</h3>
+      <ul>
+        <li><b>Semantic landmarks &amp; skip link</b></li>
+        <li><b>Visible <code>:focus-visible</code></b></li>
+        <li><b><code>prefers-reduced-motion</code></b></li>
+        <li><b>44px touch targets, sticky nav</b></li>
+        <li><b>Inter</b><span>Stays; use only 400 and 500.</span></li>
+        <li><b>Content-in-<code>content.js</code> model</b></li>
+      </ul>
+      <p class="tag" style="margin-top:12px">Other: <code>theme-color</code> and favicon still use the old cream/green; the full-width portrait is color — convert to grayscale for tonal unity.</p>
+    </div>
+  </div>
+</section>
+
+<section id="color" class="reveal">
+  <p class="eyebrow">02 — Color</p>
+  <h2>One ramp, one accent</h2>
+  <p class="sub">Near-black, not pure black, to avoid halation. The blue appears only on focus rings and link underlines on hover — never as fill.</p>
+  <div class="swatches" id="swatches"></div>
+</section>
+
+<section id="type" class="reveal">
+  <p class="eyebrow">03 — Typography</p>
+  <h2>Inter, two weights</h2>
+  <p class="sub">Sentence case everywhere. Hierarchy comes from size and tone (heading vs. muted), not weight or caps. Negative tracking only on large display sizes.</p>
+  <div>
+    <div class="type-row"><small>Hero · 40–72</small><div style="font-size:var(--text-hero);line-height:var(--lh-tight);letter-spacing:var(--track-display);font-weight:500;color:var(--color-heading)">Ishan Paliwal</div></div>
+    <div class="type-row"><small>H2 · 28–36</small><div style="font-size:var(--text-2xl);letter-spacing:var(--track-display);font-weight:500;color:var(--color-heading)">Selected projects</div></div>
+    <div class="type-row"><small>H3 · 24</small><div style="font-size:var(--text-xl);line-height:var(--lh-snug);font-weight:500;color:var(--color-heading)">Laboratory Assistant</div></div>
+    <div class="type-row"><small>Lead · 18</small><div style="font-size:var(--text-lg);color:var(--color-text-muted)">Creating at the boundary between hardware design and software architecture.</div></div>
+    <div class="type-row"><small>Body · 16</small><div style="max-width:var(--measure)">I build systems engineered for speed, efficiency, and real-world impact: PCBs, design validation, embedded, FPGAs and more.</div></div>
+    <div class="type-row"><small>Small · 14</small><div style="font-size:var(--text-sm);color:var(--color-text-muted)">Standardized an Excel template with VBA and connected it to Power BI.</div></div>
+    <div class="type-row"><small>Meta · 12</small><div style="font-size:var(--text-xs);color:var(--color-text-faint);letter-spacing:var(--track-meta)">Jun 2026 — Aug 2026</div></div>
+  </div>
+</section>
+
+<section id="space" class="reveal">
+  <p class="eyebrow">04 — Space, shape, motion</p>
+  <h2>4px base, generous</h2>
+  <div style="display:grid;gap:var(--space-7);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div>
+      <h3>Spacing scale</h3>
+      <div id="spacing"></div>
+    </div>
+    <div>
+      <h3>Rules</h3>
+      <ul style="display:grid;gap:12px;font-size:var(--text-sm);color:var(--color-text-muted)">
+        <li><b style="color:var(--color-text);font-weight:500">Container</b> 960px, 20–48px gutters, 62ch reading measure</li>
+        <li><b style="color:var(--color-text);font-weight:500">Section padding</b> 96–128px desktop, 64px mobile</li>
+        <li><b style="color:var(--color-text);font-weight:500">Borders</b> 1px hairline only; no shadows, no thick rules</li>
+        <li><b style="color:var(--color-text);font-weight:500">Radius</b> 6 (controls) · 10 (cards) · 14 (containers)</li>
+        <li><b style="color:var(--color-text);font-weight:500">Motion</b> 150ms color/border · 250ms surface · 400ms reveal (8px rise). Nothing moves on hover. Respects reduced-motion.</li>
+        <li><b style="color:var(--color-text);font-weight:500">Targets</b> ≥44px high; focus ring 2px, 3px offset</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="components" class="reveal">
+  <p class="eyebrow">05 — Components</p>
+  <h2>Interactive samples</h2>
+  <p class="sub">Hover, focus (Tab), and click. All states are live.</p>
+  <div class="demo">
+    <div>
+      <h3>Buttons</h3>
+      <div class="row">
+        <a class="btn btn--primary" href="#page">View projects</a>
+        <a class="btn" href="#page">View resume</a>
+        <a class="btn btn--ghost" href="#page">Contact →</a>
+      </div>
+    </div>
+    <div>
+      <h3>Chips</h3>
+      <div class="row"><span class="chip">PCB design</span><span class="chip">Embedded</span><span class="chip">FPGA</span><span class="chip">VBA</span></div>
+    </div>
+    <div>
+      <h3>Project cards</h3>
+      <div class="cards">
+        <a class="card" href="#components"><div class="meta"><span>01</span><span>2026</span></div><h3>Project name</h3><p>One line on what it does and why it is interesting.</p><div class="row"><span class="chip">Stack</span><span class="chip">Goes</span></div></a>
+        <a class="card" href="#components"><div class="meta"><span>02</span><span>2026</span></div><h3>Project name</h3><p>One line on what it does and why it is interesting.</p><div class="row"><span class="chip">Stack</span><span class="chip">Here</span></div></a>
+      </div>
+    </div>
+    <div>
+      <h3>Contact list</h3>
+      <div class="list">
+        <a href="#components">Email<small>ish.paliwal@gmail.com</small></a>
+        <a href="#components">GitHub<small>github.com/ish-paliwal</small></a>
+        <a href="#components">LinkedIn<small>linkedin.com/in/ishan-paliwal</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="page" class="reveal">
+  <p class="eyebrow">06 — Applied to your content</p>
+  <h2>Portfolio preview</h2>
+  <div class="mock">
+    <div class="hero">
+      <div>
+        <h1>Ishan<br>Paliwal</h1>
+        <p class="lead">ECE at UT Austin. Creating at the boundary between hardware design and software architecture.</p>
+        <div class="row" style="margin-top:var(--space-6)"><a class="btn btn--primary" href="#page">View projects</a><a class="btn" href="#page">Resume</a></div>
+      </div>
+      <figure><img src="../../media/portrait.jpg" width="1000" height="1191" alt="Ishan Paliwal smiling, wearing a navy suit jacket over a light blue collared shirt"></figure>
+    </div>
+
+    <div class="sec">
+      <h2>Projects</h2>
+      <div class="cards">
+        <a class="card" href="#page"><div class="meta"><span>01</span><span>20XX</span></div><h3>Project name</h3><p>Placeholder — what it does and why it matters.</p></a>
+        <a class="card" href="#page"><div class="meta"><span>02</span><span>20XX</span></div><h3>Project name</h3><p>Placeholder — what it does and why it matters.</p></a>
+        <a class="card" href="#page"><div class="meta"><span>03</span><span>20XX</span></div><h3>Project name</h3><p>Placeholder — what it does and why it matters.</p></a>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Experience</h2>
+      <div class="job">
+        <time>Jun 2026 — Aug 2026</time>
+        <div>
+          <h3>Laboratory Assistant <span>· Newpark Drilling Fluids</span></h3>
+          <p>Built a VBA + Power BI reporting pipeline for five scientists, cutting analysis from 1 hour to under 20 minutes. Redesigned inventory for 1,000+ chemicals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Contact</h2>
+      <div class="list">
+        <a href="#page">Email<small>ish.paliwal@gmail.com</small></a>
+        <a href="#page">GitHub<small>github.com/ish-paliwal</small></a>
+        <a href="#page">LinkedIn<small>linkedin.com/in/ishan-paliwal</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap">Minimal Dark · tokens in <code>tokens.css</code> · spec in <code>MASTER.md</code></div></footer>
+
+<script>
+const sw=[
+ ['--color-bg','Background','#0b0b0c','—'],
+ ['--color-surface','Surface','#111113','—'],
+ ['--color-surface-2','Surface hover','#17171a','—'],
+ ['--color-border','Border','#1f1f23','—'],
+ ['--color-border-strong','Border strong','#2c2c31','—'],
+ ['--color-text-faint','Text faint','#8a8a93','5.7:1'],
+ ['--color-text-muted','Text muted','#a6a6ae','8.1:1'],
+ ['--color-text','Text','#ededee','16.8:1'],
+ ['--color-heading','Heading','#fafafa','18.8:1'],
+ ['--color-focus','Focus / link hover','#9db4ff','9.7:1']
+];
+document.getElementById('swatches').innerHTML=sw.map(([v,n,h,c])=>
+ `<div class="sw"><i style="background:var(${v})"></i><div><b>${n}</b>${h}<br><code>${v}</code>${c!=='—'?`<br>Contrast ${c}`:''}</div></div>`).join('');
+document.getElementById('spacing').innerHTML=[4,8,12,16,24,32,48,64,96,128].map((p,i)=>
+ `<div class="sp"><span>--space-${i+1}</span><i style="width:${p}px"></i>${p}px</div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

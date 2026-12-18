@@ -7,6 +7,7 @@
   function h(tag, props, kids) {
     var el = document.createElement(tag);
     Object.keys(props || {}).forEach(function (k) {
+      if (props[k] == null) return;
       if (k === 'class') el.className = props[k];
       else if (k === 'text') el.textContent = props[k];
       else el.setAttribute(k, props[k]);
@@ -16,129 +17,173 @@
   }
   function $(id) { return document.getElementById(id); }
   function pad(n) { return String(n).padStart(2, '0'); }
-  // web pages and PDFs open in a new tab; mailto: stays in place so the mail app opens
+  // web pages and PDFs open in a new tab; mailto: and site pages stay in place
   function isExternal(href) { return /^https?:/.test(href) || /\.pdf($|[?#])/i.test(href); }
-  function extLink(cls, href) {
+  function link(cls, href) {
     var a = h('a', { class: cls, href: href });
     if (isExternal(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     return a;
   }
-  /* retro window title bar: title + decorative _ □ × buttons */
-  function winBar(title, tag, mod) {
-    return h('div', { class: 'win-bar' + (mod ? ' win-bar--' + mod : '') }, [
-      h(tag || 'span', { class: 'win-title', text: title }),
-      h('span', { class: 'win-ctrls', 'aria-hidden': 'true' }, ['_', '□', '×'].map(function (c) { return h('span', { text: c }); }))
-    ]);
-  }
-  function fileName(s) { return s.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').toLowerCase(); }
-  var tints = ['', 'teal', 'mustard', 'brick'];
-
-  /* blueprint "CAD viewer" strip: a generic chip drawing on a blue grid */
-  var SVGNS = 'http://www.w3.org/2000/svg';
-  function svg(tag, attrs) {
-    var el = document.createElementNS(SVGNS, tag);
-    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
-    return el;
-  }
-  function blueprint(p, n) {
-    var g = svg('svg', { viewBox: '0 0 200 110', class: 'bp-art', 'aria-hidden': 'true' });
-    g.appendChild(svg('rect', { x: 70, y: 25, width: 60, height: 60, rx: 4 }));
-    g.appendChild(svg('circle', { cx: 80, cy: 35, r: 3 }));
-    for (var i = 0; i < 5; i++) {
-      var o = 32 + i * 11.5;
-      g.appendChild(svg('line', { x1: 60, y1: o, x2: 70, y2: o }));
-      g.appendChild(svg('line', { x1: 130, y1: o, x2: 140, y2: o }));
-      g.appendChild(svg('line', { x1: o + 38, y1: 15, x2: o + 38, y2: 25 }));
-      g.appendChild(svg('line', { x1: o + 38, y1: 85, x2: o + 38, y2: 95 }));
-    }
-    // dimension line
-    g.appendChild(svg('path', { d: 'M70 104 H130 M70 100 V108 M130 100 V108', class: 'dim' }));
-    var specs = [['REV', String.fromCharCode(65 + n)], ['STATUS', p.status || 'WIP'], ['FILE', p.id]];
-    return h('div', { class: 'blueprint' }, [
-      g,
-      h('dl', { class: 'bp-spec' }, specs.map(function (r) { return h('div', {}, [h('dt', { text: r[0] + ':' }), h('dd', { text: r[1] })]); })),
-      h('span', { class: 'bp-tools', 'aria-hidden': 'true', text: '⟳ ROTATE  ⌕ ZOOM  ▦ WIREFRAME' })
-    ]);
-  }
-
   function frag(list, fn) {
     var f = document.createDocumentFragment();
-    list.forEach(function (x) { f.appendChild(fn(x)); });
+    list.forEach(function (x, i) { f.appendChild(fn(x, i)); });
     return f;
   }
-
-  /* ── hero ── */
-  $('tagline').textContent = '// ' + S.tagline;
-  $('bio').appendChild(frag(S.about.bio, function (t) { return h('p', { text: t }); }));
-
-  // "View resume" button reuses the RESUME link from the contact list
-  var resume = S.contact.filter(function (c) { return c.label === 'RESUME'; })[0];
-  if (resume && resume.href) {
-    var rb = $('resume-btn');
-    rb.href = resume.href;
-    if (isExternal(resume.href)) { rb.target = '_blank'; rb.rel = 'noopener noreferrer'; }
+  function find(list, key, val) { return list.filter(function (x) { return x[key] === val; })[0]; }
+  function projectUrl(p) { return 'project.html?p=' + encodeURIComponent(p.slug); }
+  function chips(items, label) {
+    return h('ul', { class: 'chips', 'aria-label': label || null }, items.map(function (s) { return h('li', { class: 'chip', text: s }); }));
+  }
+  function points(items) {
+    return h('ul', { class: 'points' }, items.map(function (b) { return h('li', { text: b }); }));
+  }
+  function projectLinks(p) {
+    return (p.links || []).length ? h('div', { class: 'card-links' }, p.links.map(function (l) {
+      if (!l.href) return h('span', { class: 'off', text: l.label + ' (soon)' });
+      var a = link('', l.href); a.textContent = l.label + ' ↗'; return a;
+    })) : null;
   }
 
-  /* ── content sections ── */
-  $('projects-list').appendChild(frag(S.projects, function (p) {
-    var n = S.projects.indexOf(p);
-    return h('article', { class: 'card window reveal' }, [
-      winBar(p.id.toLowerCase() + '.cad', 'span', tints[n % 3]),
-      blueprint(p, n),
-      h('div', { class: 'win-body card-body' }, [
-        h('p', { class: 'card-meta' }, [h('span', { text: p.type || 'PROJECT_FILE' }), h('span', { text: p.year })]),
-        h('h3', { text: p.title }),
-        h('p', { class: 'card-desc', text: p.desc }),
-        p.bullets && p.bullets.length ? h('ul', { class: 'card-points' }, p.bullets.map(function (b) { return h('li', { text: b }); })) : null,
-        h('ul', { class: 'chips', 'aria-label': 'Tech stack' }, p.stack.map(function (s) { return h('li', { text: s }); })),
-        (p.links || []).length ? h('div', { class: 'links' }, p.links.map(function (l) {
-          if (!l.href) return h('span', { class: 'off', title: 'Link coming soon', text: l.label + ' (SOON)' });
-          var a = extLink('', l.href); a.textContent = l.label + ' ↗'; return a;
-        })) : null
-      ])
-    ]);
-  }));
+  /* ════════════ Home page ════════════ */
+  function renderHome() {
+    $('tagline').textContent = S.tagline + '.';
+    $('bio').appendChild(frag(S.about.bio, function (t) { return h('p', { text: t }); }));
 
-  $('experience-list').appendChild(frag(S.experience, function (e) {
-    return h('article', { class: 'job-win window reveal' }, [
-      winBar(fileName(e.org) + '.log', 'span', 'teal'),
-      h('div', { class: 'win-body job' }, [
+    var grad = S.about.spec.filter(function (r) { return r[0] === 'Graduation'; })[0];
+    if (grad) $('grad').textContent = grad[1];
+
+    // "View resume" reuses the Resume link from the contact list
+    var resume = find(S.contact, 'label', 'Resume');
+    if (resume && resume.href) {
+      var rb = $('resume-btn');
+      rb.href = resume.href;
+      if (isExternal(resume.href)) { rb.target = '_blank'; rb.rel = 'noopener noreferrer'; }
+    }
+
+    // Project cards: the title link stretches over the whole card, so a click anywhere opens the project page
+    $('projects-list').appendChild(frag(S.projects, function (p, i) {
+      var title = h('h3', {}, [h('a', { class: 'card-link', href: projectUrl(p), text: p.title })]);
+      return h('article', { class: 'card card--link reveal' }, [
+        h('p', { class: 'meta' }, [h('span', { text: pad(i + 1) + ' · ' + (p.type || 'Project') }), h('span', { text: p.year })]),
+        title,
+        h('p', { class: 'card-desc', text: p.desc }),
+        p.bullets && p.bullets.length ? points(p.bullets) : null,
+        chips(p.stack, 'Tech stack'),
+        projectLinks(p),
+        h('span', { class: 'card-more', 'aria-hidden': 'true', text: 'View project →' })
+      ]);
+    }));
+
+    $('experience-list').appendChild(frag(S.experience, function (e) {
+      return h('article', { class: 'job reveal' }, [
         h('p', { class: 'job-dates', text: e.dates }),
+        h('div', {}, [h('h3', {}, [e.role, h('span', { text: ' · ' + e.org })]), points(e.bullets)])
+      ]);
+    }));
+
+    $('skills-list').appendChild(frag(S.skills, function (g) {
+      return h('section', { class: 'skill-group reveal' }, [h('h3', { text: g.group }), chips(g.items)]);
+    }));
+
+    $('spec').appendChild(frag(S.about.spec, function (r) {
+      return h('div', { class: 'row' }, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]);
+    }));
+    $('contact-list').appendChild(frag(S.contact, function (c) {
+      if (!c.href) return h('div', { class: 'row off' }, [h('span', { text: c.label }), h('small', { text: 'Soon' })]);
+      var a = link('row', c.href);
+      a.appendChild(h('span', { text: c.label }));
+      a.appendChild(h('small', { text: c.text + (isExternal(c.href) ? ' ↗' : '') }));
+      return a;
+    }));
+  }
+
+  /* ════════════ Project page (project.html?p=<slug>) ════════════ */
+  function renderProject() {
+    var root = $('project-page');
+    var slug = new URLSearchParams(location.search).get('p');
+    var idx = -1;
+    S.projects.forEach(function (p, i) { if (p.slug === slug) idx = i; });
+    var p = S.projects[idx];
+    var back = h('a', { class: 'back', href: './#projects', text: '← All projects' });
+
+    if (!p) {
+      document.title = 'Project not found — Ishan Paliwal';
+      root.appendChild(frag([
+        back,
+        h('header', { class: 'project-head' }, [
+          h('h1', { class: 'name', text: 'Project not found' }),
+          h('p', { class: 'lead', text: 'That project link doesn’t match anything here.' })
+        ])
+      ], function (x) { return x; }));
+      return;
+    }
+
+    document.title = p.title + ' — Ishan Paliwal';
+
+    // Header: eyebrow, serif title, grey serif summary (same two-tone as the home hero)
+    var head = h('header', { class: 'project-head' }, [
+      h('p', { class: 'eyebrow', text: pad(idx + 1) + ' · ' + (p.type || 'Project') + ' · ' + p.year }),
+      h('h1', { class: 'name', text: p.title }),
+      h('p', { class: 'lead', text: p.desc })
+    ]);
+
+    // Overview: highlights beside a facts list
+    var facts = [['Year', p.year], ['Type', p.type], ['Status', p.status]].filter(function (r) { return r[1]; });
+    var overview = h('section', { class: 'project-sec reveal', 'aria-labelledby': 'h-overview' }, [
+      h('h2', { class: 'sec-title', id: 'h-overview', text: 'Overview' }),
+      h('div', { class: 'overview' }, [
         h('div', {}, [
-          h('h3', {}, [e.role, h('span', { text: ' @ ' + e.org })]),
-          h('ul', {}, e.bullets.map(function (b) { return h('li', { text: b }); }))
+          p.bullets && p.bullets.length ? points(p.bullets) : null,
+          projectLinks(p)
+        ]),
+        h('div', {}, [
+          h('dl', { class: 'list spec' }, facts.map(function (r) { return h('div', { class: 'row' }, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]); })),
+          h('p', { class: 'facts-label', text: 'Built with' }),
+          chips(p.stack, 'Tech stack')
         ])
       ])
     ]);
-  }));
 
-  $('skills-list').appendChild(frag(S.skills, function (g) {
-    var n = S.skills.indexOf(g);
-    return h('section', { class: 'bom window reveal' }, [
-      winBar(g.group, 'h3', tints[n % 4]),
-      h('ul', {}, g.items.map(function (it, i) {
-        return h('li', {}, [h('span', { class: 'ref', text: g.prefix + pad(i + 1) }), h('span', { text: it })]);
-      }))
+    // Write-up: paragraphs, or a placeholder until it's written
+    var writeup = (p.writeup || []).length
+      ? h('div', { class: 'prose' }, p.writeup.map(function (t) { return h('p', { text: t }); }))
+      : h('div', { class: 'placeholder' }, [h('p', { text: 'Write-up coming soon.' })]);
+    var writeSec = h('section', { class: 'project-sec reveal', 'aria-labelledby': 'h-writeup' }, [
+      h('h2', { class: 'sec-title', id: 'h-writeup', text: 'Write-up' }),
+      writeup
     ]);
-  }));
 
-  $('spec').appendChild(frag(S.about.spec, function (r) {
-    return h('div', {}, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]);
-  }));
-  $('contact-list').appendChild(frag(S.contact, function (c) {
-    if (!c.href) return h('div', { class: 'contact-row off' }, [h('span', { text: c.text }), h('small', { text: c.label + ' · SOON' })]);
-    var a = extLink('contact-row', c.href);
-    a.appendChild(h('span', { text: c.text }));
-    a.appendChild(h('small', { text: c.label + ' ↗' }));
-    return a;
-  }));
+    // Gallery: photos, or three empty frames until they're added
+    var photos = p.gallery || [];
+    var gallery = h('div', { class: 'gallery' }, photos.length
+      ? photos.map(function (ph) {
+          return h('figure', { class: 'shot' }, [
+            h('img', { src: ph.src, alt: ph.alt || '', loading: 'lazy', decoding: 'async' }),
+            ph.caption ? h('figcaption', { text: ph.caption }) : null
+          ]);
+        })
+      : [1, 2, 3].map(function () { return h('div', { class: 'shot shot--empty' }, [h('span', { text: 'Photo coming soon' })]); }));
+    var gallerySec = h('section', { class: 'project-sec reveal', 'aria-labelledby': 'h-gallery' }, [
+      h('h2', { class: 'sec-title', id: 'h-gallery', text: 'Gallery' }),
+      gallery
+    ]);
 
+    // Previous / next project
+    var prev = S.projects[idx - 1], next = S.projects[idx + 1];
+    var pager = (prev || next) ? h('nav', { class: 'pager', 'aria-label': 'More projects' }, [
+      prev ? h('a', { class: 'pager-link', href: projectUrl(prev) }, [h('small', { text: '← Previous' }), h('span', { text: prev.title })]) : h('span', {}),
+      next ? h('a', { class: 'pager-link pager-link--next', href: projectUrl(next) }, [h('small', { text: 'Next →' }), h('span', { text: next.title })]) : null
+    ]) : null;
+
+    [back, head, overview, writeSec, gallerySec, pager].forEach(function (el) { if (el) root.appendChild(el); });
+  }
+
+  if ($('projects-list')) renderHome();
+  if ($('project-page')) renderProject();
   $('year').textContent = new Date().getFullYear();
-  var grad = S.about.spec.filter(function (r) { return r[0] === 'GRAD'; })[0];
-  if (grad) $('grad').textContent = grad[1];
 
   /* ── phone menu: toggle, close on pick / Escape / tap outside ── */
-  var bar = document.querySelector('.topbar');
+  var bar = document.querySelector('.bar');
   var menuBtn = bar.querySelector('.menu-btn');
   function setMenu(open) {
     bar.classList.toggle('open', open);
@@ -149,17 +194,17 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setMenu(false); });
 
-  /* ── reveal on scroll ── */
+  /* ── reveal on scroll (8px rise) ── */
   var items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        // also reveal anything we've already scrolled past (anchor jumps, fast scrolls)
+        // also reveal anything already scrolled past (anchor jumps, fast scrolls)
         if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
   }
 })();

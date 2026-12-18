@@ -4,18 +4,22 @@
   replace it with the real thing. Leave a link's href as "" to show it as "coming soon".
 */
 window.SITE = {
-  // Hero tag box (shown uppercase, after a "// ")
+  // Hero lead line
   tagline: "Creating at the boundary between hardware and software",
 
-  // type = small label on the card; status shows in the blueprint box; bullets are optional highlights.
-  // Leave links as [] (or a link's href as "") until there's something to point to.
+  // Each project gets its own page at project.html?p=<slug> (clicking the card opens it).
+  // type = small label; bullets = highlights; links = [] until there's something to point to.
+  // writeup  = paragraphs for the project page, e.g. ["First paragraph.", "Second paragraph."]
+  // gallery  = photos, e.g. [{ src: "media/projects/<slug>/photo-1.jpg", alt: "What the photo shows", caption: "Optional caption" }]
+  // Leave writeup and gallery empty to show "coming soon" placeholders.
   projects: [
     {
       id: "PRJ-01",
+      slug: "raspberry-pi-car",
       title: "Raspberry Pi Controlled Car",
-      type: "PERSONAL PROJECT",
+      type: "Personal project",
       year: "2024 – 2025",
-      status: "COMPLETE",
+      status: "Complete",
       desc: "A remote-controlled car driven by a Raspberry Pi, with a live camera feed over the web and an offline joystick controller.",
       bullets: [
         "Raspberry Pi + L298N motor controller driving two DC motors",
@@ -24,14 +28,17 @@ window.SITE = {
         "nRF24L01 2.4 GHz link to an Arduino joystick: low-latency offline control, ~10 m range"
       ],
       stack: ["Raspberry Pi", "Python", "Flask", "Arduino"],
-      links: []
+      links: [],
+      writeup: [],
+      gallery: []
     },
     {
       id: "PRJ-02",
+      slug: "buck-converter-pcb",
       title: "Buck Converter PCB",
-      type: "ECE 402 COURSE PROJECT",
+      type: "ECE 402 course project",
       year: "2026",
-      status: "COMPLETE",
+      status: "Complete",
       desc: "Designed the schematic for and assembled a buck converter PCB, then characterized it on the bench.",
       bullets: [
         "MOSFET power stage, gate driver, LC filter, and op-amp circuit",
@@ -39,13 +46,15 @@ window.SITE = {
         "Tested op-amp operation at 5 V and 16 V inputs; calculated load currents from amplifier measurements"
       ],
       stack: ["PCB design", "Power electronics", "MOSFET", "Op-amp"],
-      links: []
+      links: [],
+      writeup: [],
+      gallery: []
     }
   ],
 
   experience: [
     {
-      dates: "JUN 2026 — AUG 2026",
+      dates: "Jun 2026 — Aug 2026",
       role: "Laboratory Assistant",
       org: "Newpark Drilling Fluids",
       bullets: [
@@ -56,12 +65,12 @@ window.SITE = {
     }
   ],
 
-  // Shown as a bill of materials. prefix = reference designator letter.
+  // Skill groups, shown as chips.
   skills: [
-    { group: "PROGRAMMING", prefix: "P", items: ["Assembly", "Python", "R", "SQL", "SystemVerilog"] },
-    { group: "DATA ANALYSIS", prefix: "D", items: ["Power BI", "Tableau", "Excel", "VBA"] },
-    { group: "ENGINEERING", prefix: "E", items: ["CAD", "Soldering", "KiCAD", "SPICE"] },
-    { group: "BUILD & FAB", prefix: "B", items: ["Raspberry Pi", "Arduino", "PCB assembly", "Manual lathe & bandsaw", "CNC machining"] }
+    { group: "Programming", items: ["Assembly", "Python", "R", "SQL", "SystemVerilog"] },
+    { group: "Data analysis", items: ["Power BI", "Tableau", "Excel", "VBA"] },
+    { group: "Engineering", items: ["CAD", "Soldering", "KiCAD", "SPICE"] },
+    { group: "Build & fabrication", items: ["Raspberry Pi", "Arduino", "PCB assembly", "Manual lathe & bandsaw", "CNC machining"] }
   ],
 
   about: {
@@ -70,19 +79,19 @@ window.SITE = {
       "In my free time I enjoy playing sports especially basketball and pickleball, exploring the outdoors, trying new food, and watching bollywood movies."
     ],
     spec: [
-      ["NAME", "Ishan Paliwal"],
-      ["SCHOOL", "The University of Texas at Austin"],
-      ["MAJOR", "Electrical & Computer Engineering"],
-      ["GRAD", "2029"],
-      ["BASE", "Austin, TX"]
+      ["Name", "Ishan Paliwal"],
+      ["School", "The University of Texas at Austin"],
+      ["Major", "Electrical & Computer Engineering"],
+      ["Graduation", "2029"],
+      ["Based in", "Austin, TX"]
     ]
   },
 
   contact: [
-    { label: "EMAIL",    text: "ish.paliwal@gmail.com", href: "mailto:ish.paliwal@gmail.com?subject=Hello%20from%20your%20website" },
-    { label: "UT EMAIL", text: "ish.paliwal@utexas.edu", href: "mailto:ish.paliwal@utexas.edu?subject=Hello%20from%20your%20website" },
-    { label: "GITHUB",   text: "GITHUB.COM/ISH-PALIWAL", href: "https://github.com/ish-paliwal" },
-    { label: "LINKEDIN", text: "LINKEDIN.COM/IN/ISHAN-PALIWAL", href: "https://linkedin.com/in/ishan-paliwal/" },
-    { label: "RESUME",   text: "RESUME", href: "media/Ishan_Paliwal_Resume.pdf" }
+    { label: "Email",    text: "ish.paliwal@gmail.com", href: "mailto:ish.paliwal@gmail.com?subject=Hello%20from%20your%20website" },
+    { label: "UT email", text: "ish.paliwal@utexas.edu", href: "mailto:ish.paliwal@utexas.edu?subject=Hello%20from%20your%20website" },
+    { label: "GitHub",   text: "github.com/ish-paliwal", href: "https://github.com/ish-paliwal" },
+    { label: "LinkedIn", text: "linkedin.com/in/ishan-paliwal", href: "https://linkedin.com/in/ishan-paliwal/" },
+    { label: "Resume",   text: "Resume (PDF)", href: "media/Ishan_Paliwal_Resume.pdf" }
   ]
 };

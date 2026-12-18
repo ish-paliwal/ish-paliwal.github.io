@@ -41,7 +41,7 @@ Keep: semantic landmarks, skip link, `:focus-visible`, `prefers-reduced-motion`,
 | `--color-focus` | `#9db4ff` | 9.7:1 |
 
 ## Typography
-Inter 400 and 500 only. Scale: 12 / 14 / 16 / 18 / 24 / 28–36 / 40–72px. Body line-height 1.7, headings 1.1, measure 62ch. Tracking -.03em on h1/h2 only.
+Headings: Newsreader 400 (`--font-display`), tracking -.01em; a heading can fade from `--color-heading` to `--color-text-faint` mid-phrase for an editorial two-tone. Eyebrow/meta labels: Inter 12px all-caps, tracking .08em. Body: Inter 400 and 500 only. Scale: 12 / 14 / 16 / 18 / 24 / 28–36 / 40–72px. Body line-height 1.7, headings 1.1, measure 62ch. Tracking -.03em on h1/h2 only.
 
 ## Spacing / shape / motion
 - 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.

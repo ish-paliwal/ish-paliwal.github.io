@@ -31,6 +31,8 @@
 
   /* Type — Inter only, two working weights */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Display serif for headings: light, editorial, two-tone (heading → faint) */
+  --font-display: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
   --fw-regular: 400;
   --fw-medium: 500;
@@ -48,6 +50,8 @@
   --lh-body:  1.7;
   --track-display: -.03em;
   --track-meta: .02em;
+  --track-eyebrow: .08em; /* small all-caps labels only */
+  --track-serif: -.01em;
 
   /* Spacing — 4px base */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;

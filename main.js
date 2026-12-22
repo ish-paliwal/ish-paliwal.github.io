@@ -46,7 +46,6 @@
 
   /* ════════════ Home page ════════════ */
   function renderHome() {
-    $('tagline').textContent = S.tagline + '.';
     $('bio').appendChild(frag(S.about.bio, function (t) { return h('p', { text: t }); }));
 
     var grad = S.about.spec.filter(function (r) { return r[0] === 'Graduation'; })[0];

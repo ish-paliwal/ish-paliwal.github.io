@@ -4,9 +4,6 @@
   replace it with the real thing. Leave a link's href as "" to show it as "coming soon".
 */
 window.SITE = {
-  // Hero lead line
-  tagline: "Creating at the boundary between hardware and software",
-
   // Each project gets its own page at project.html?p=<slug> (clicking the card opens it).
   // type = small label; bullets = highlights; links = [] until there's something to point to.
   // writeup  = paragraphs for the project page, e.g. ["First paragraph.", "Second paragraph."]
@@ -75,7 +72,7 @@ window.SITE = {
 
   about: {
     bio: [
-      "Hi, I'm Ishan, an Electrical and Computer Engineering student at UT Austin. I create at the boundary between hardware design and software architecture. I build systems engineered for speed, efficiency, and real-world impact: PCBs, design validation, embedded, FPGAs and more.",
+      "ECE student creating at the boundary between hardware design and software architecture. I build systems engineered for speed, efficiency, and real-world impact: PCBs, design validation, embedded, FPGAs and more.",
       "In my free time I enjoy playing sports especially basketball and pickleball, exploring the outdoors, trying new food, and watching bollywood movies."
     ],
     spec: [

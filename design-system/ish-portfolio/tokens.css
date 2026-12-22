@@ -1,39 +1,53 @@
-/* ───────── Ish Portfolio — Minimal Dark tokens ─────────
+/* ───────── Ish Portfolio — Midnight Oscilloscope tokens ─────────
    Layer 1: primitives  →  Layer 2: semantic  →  components use semantic only.
-   Contrast measured against --color-bg (#0b0b0c). */
+   Contrast measured against --color-bg (#040b0e). */
 :root {
   color-scheme: dark;
 
-  /* Primitives: neutral ramp (the whole palette is one ramp + one accent) */
-  --n-0:   #0b0b0c;
-  --n-50:  #111113;
-  --n-100: #17171a;
-  --n-200: #1f1f23;
-  --n-300: #2c2c31;
-  --n-500: #8a8a93;   /* 5.7:1 */
-  --n-600: #a6a6ae;   /* 8.1:1 */
-  --n-900: #ededee;   /* 16.8:1 */
-  --n-1000:#fafafa;
-  --blue-400: #9db4ff; /* only used for focus + link hover */
+  /* Primitives: midnight blue-green, cool slate, one teal accent */
+  --ink-900:   #040b0e;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #8493aa;
+  --mint-50:   #f0fdfa;
+  --teal-200:  #b5e4de;
+  --teal-400:  #2dd4bf;
+  --teal-950:  #042f2e;
 
   /* Semantic */
-  --color-bg:         var(--n-0);
-  --color-surface:    var(--n-50);
-  --color-surface-2:  var(--n-100);
-  --color-border:     var(--n-200);
-  --color-border-strong: var(--n-300);
-  --color-text:       var(--n-900);
-  --color-text-muted: var(--n-600);
-  --color-text-faint: var(--n-500);
-  --color-heading:    var(--n-1000);
-  --color-focus:      var(--blue-400);
-  --color-selection:  rgba(157, 180, 255, .28);
+  --color-bg:         var(--ink-900);
+  --color-surface:    rgba(8, 22, 29, .55);   /* glass cards */
+  --color-surface-2:  rgba(45, 212, 191, .1); /* hover tint */
+  --color-border:     rgba(94, 234, 212, .14);
+  --color-border-strong: rgba(45, 212, 191, .45);
+  --color-border-button: rgba(45, 212, 191, .5);
+  --color-text:       var(--slate-300);
+  --color-text-muted: var(--slate-400);
+  --color-text-faint: var(--slate-500);
+  --color-heading:    var(--mint-50);
+  --color-accent:     var(--teal-400); /* interactive, highlights, metadata only */
+  --color-on-accent:  var(--teal-950);
+  --color-focus:      var(--teal-400);
+  --color-selection:  rgba(45, 212, 191, .3);
+
+  /* Surfaces & effects */
+  --color-nav:        rgba(4, 11, 14, .75);
+  --color-nav-border: rgba(94, 234, 212, .12);
+  --color-menu:       #061218;
+  --color-chip:       rgba(15, 35, 42, .7);
+  --color-chip-border: rgba(94, 234, 212, .2);
+  --color-chip-text:  var(--teal-200);
+  --color-grid:       rgba(94, 234, 212, .04);
+  --grid-size:        36px;
+  --glow-card:        0 0 24px rgba(45, 212, 191, .08);
+  --ring-portrait:    1.5px solid rgba(45, 212, 191, .55);
+  --glow-portrait:    0 0 36px rgba(45, 212, 191, .18);
 
   /* Type — Inter only, two working weights */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   /* Display serif for headings: light, editorial, two-tone (heading → faint) */
   --font-display: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
-  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fw-regular: 400;
   --fw-medium: 500;
 
@@ -61,7 +75,7 @@
   --measure: 62ch;
   --container: 960px;
 
-  /* Shape & depth — no shadows, hairlines only */
+  /* Shape — hairlines, with a soft teal glow on hover */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -69,7 +83,7 @@
 
   /* Motion */
   --dur-fast: 150ms;
-  --dur-base: 250ms;
+  --dur-base: 200ms;
   --dur-reveal: 400ms;
   --ease: cubic-bezier(.2, .0, .0, 1);
 }

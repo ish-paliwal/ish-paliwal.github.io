@@ -31,6 +31,15 @@
   }
   function find(list, key, val) { return list.filter(function (x) { return x[key] === val; })[0]; }
   function projectUrl(p) { return 'project.html?p=' + encodeURIComponent(p.slug); }
+  function categoryUrl(c) { return 'projects.html?c=' + encodeURIComponent(c.slug); }
+  function inCategory(c) { return S.projects.filter(function (p) { return p.category === c.slug; }); }
+  // the title link stretches over the whole card, so a click anywhere follows it
+  function linkCard(meta, title, href, kids) {
+    return h('article', { class: 'card card--link reveal' }, [
+      h('p', { class: 'meta' }, meta.map(function (t) { return h('span', { text: t }); })),
+      h('h3', {}, [h('a', { class: 'card-link', href: href, text: title })])
+    ].concat(kids || []));
+  }
   function chips(items, label) {
     return h('ul', { class: 'chips', 'aria-label': label || null }, items.map(function (s) { return h('li', { class: 'chip', text: s }); }));
   }
@@ -59,18 +68,10 @@
       if (isExternal(resume.href)) { rb.target = '_blank'; rb.rel = 'noopener noreferrer'; }
     }
 
-    // Project cards: the title link stretches over the whole card, so a click anywhere opens the project page
-    $('projects-list').appendChild(frag(S.projects, function (p, i) {
-      var title = h('h3', {}, [h('a', { class: 'card-link', href: projectUrl(p), text: p.title })]);
-      return h('article', { class: 'card card--link reveal' }, [
-        h('p', { class: 'meta' }, [h('span', { text: pad(i + 1) + ' · ' + (p.type || 'Project') }), h('span', { text: p.year })]),
-        title,
-        h('p', { class: 'card-desc', text: p.desc }),
-        p.bullets && p.bullets.length ? points(p.bullets) : null,
-        chips(p.stack, 'Tech stack'),
-        projectLinks(p),
-        h('span', { class: 'card-more', 'aria-hidden': 'true', text: 'View project →' })
-      ]);
+    // One card per project category; each opens that category's list
+    $('projects-list').appendChild(frag(S.projectCategories, function (c, i) {
+      var n = inCategory(c).length;
+      return linkCard([pad(i + 1), n + (n === 1 ? ' project' : ' projects')], c.cta + ' →', categoryUrl(c));
     }));
 
     $('experience-list').appendChild(frag(S.experience, function (e) {
@@ -96,14 +97,34 @@
     }));
   }
 
+  /* ════════════ Category page (projects.html?c=<slug>) ════════════ */
+  function renderCategory() {
+    var root = $('category-page');
+    var c = find(S.projectCategories, 'slug', new URLSearchParams(location.search).get('c'));
+    // no (or unknown) category: list everything
+    var title = c ? c.title : 'All projects';
+    var list = c ? inCategory(c) : S.projects;
+    document.title = title + ' — Ishan Paliwal';
+
+    root.appendChild(h('a', { class: 'back', href: './#projects', text: '← Projects' }));
+    root.appendChild(h('header', { class: 'project-head project-head--list' }, [h('h1', { class: 'name', text: title })]));
+    root.appendChild(h('div', { class: 'cards cards--list' }, list.map(function (p, i) {
+      return linkCard([pad(i + 1) + ' · ' + (p.type || 'Project'), p.year], p.title, projectUrl(p), [
+        p.bullets && p.bullets.length ? points(p.bullets) : null,
+        chips(p.stack, 'Tech stack'),
+        projectLinks(p),
+        h('span', { class: 'card-more', 'aria-hidden': 'true', text: 'View project →' })
+      ]);
+    })));
+  }
+
   /* ════════════ Project page (project.html?p=<slug>) ════════════ */
   function renderProject() {
     var root = $('project-page');
     var slug = new URLSearchParams(location.search).get('p');
-    var idx = -1;
-    S.projects.forEach(function (p, i) { if (p.slug === slug) idx = i; });
-    var p = S.projects[idx];
-    var back = h('a', { class: 'back', href: './#projects', text: '← All projects' });
+    var p = find(S.projects, 'slug', slug);
+    var cat = p && find(S.projectCategories, 'slug', p.category);
+    var back = h('a', { class: 'back', href: cat ? categoryUrl(cat) : './#projects', text: '← ' + (cat ? cat.title : 'Projects') });
 
     if (!p) {
       document.title = 'Project not found — Ishan Paliwal';
@@ -119,11 +140,10 @@
 
     document.title = p.title + ' — Ishan Paliwal';
 
-    // Header: eyebrow, serif title, grey serif summary (same two-tone as the home hero)
+    // Header: eyebrow and serif title
     var head = h('header', { class: 'project-head' }, [
-      h('p', { class: 'eyebrow', text: pad(idx + 1) + ' · ' + (p.type || 'Project') + ' · ' + p.year }),
-      h('h1', { class: 'name', text: p.title }),
-      h('p', { class: 'lead', text: p.desc })
+      h('p', { class: 'eyebrow', text: (p.type || 'Project') + ' · ' + p.year }),
+      h('h1', { class: 'name', text: p.title })
     ]);
 
     // Overview: highlights beside a facts list
@@ -167,17 +187,11 @@
       gallery
     ]);
 
-    // Previous / next project
-    var prev = S.projects[idx - 1], next = S.projects[idx + 1];
-    var pager = (prev || next) ? h('nav', { class: 'pager', 'aria-label': 'More projects' }, [
-      prev ? h('a', { class: 'pager-link', href: projectUrl(prev) }, [h('small', { text: '← Previous' }), h('span', { text: prev.title })]) : h('span', {}),
-      next ? h('a', { class: 'pager-link pager-link--next', href: projectUrl(next) }, [h('small', { text: 'Next →' }), h('span', { text: next.title })]) : null
-    ]) : null;
-
-    [back, head, overview, writeSec, gallerySec, pager].forEach(function (el) { if (el) root.appendChild(el); });
+    [back, head, overview, writeSec, gallerySec].forEach(function (el) { if (el) root.appendChild(el); });
   }
 
   if ($('projects-list')) renderHome();
+  if ($('category-page')) renderCategory();
   if ($('project-page')) renderProject();
   $('year').textContent = new Date().getFullYear();
 

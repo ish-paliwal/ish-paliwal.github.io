@@ -7,7 +7,7 @@ Source of truth. Tokens live in `tokens.css`; components live in `../../styles.c
 2. Midnight blue-green surfaces, cool slate text, one teal accent.
 3. Teal means something: interactive elements, highlights, hover states and small metadata. Not body copy or headings.
 4. Hairline borders. The only glows are card hover and the portrait ring.
-5. Motion is quiet: hover changes color, border and glow; nothing moves. Reveals rise 8px.
+5. Motion is quiet: hover changes color, border and glow; only clickable cards grow, by 3%. Reveals rise 8px.
 
 ## Color
 | Token | Value | Contrast on `--color-bg` | Use |
@@ -55,7 +55,7 @@ Source of truth. Tokens live in `tokens.css`; components live in `../../styles.c
 ## Components
 - **Button**: 44px min height, 6px radius. Primary = solid teal, dark text, brightens on hover. Secondary = teal outline, faint teal fill on hover. Ghost = text, teal on hover.
 - **Chip**: pill, dark translucent fill, muted teal border, mono 12px.
-- **Card** (project, skill group, pager): glass surface, hairline; hover brightens the border and adds the glow.
+- **Card** (project category, project, skill group): glass surface, hairline; hover brightens the border and adds the glow. Clickable cards also scale to 1.03 (off for touch and reduced motion).
 - **List row**: 52px, top hairline, label left / value right, value turns teal on hover.
 - **Job row**: 180px date column + content, hairline divider.
 - **Nav**: sticky, 56px, frosted; links turn teal on hover.

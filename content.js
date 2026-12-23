@@ -4,6 +4,14 @@
   replace it with the real thing. Leave a link's href as "" to show it as "coming soon".
 */
 window.SITE = {
+  // Home page cards: one per category, linking to projects.html?c=<slug>, which lists its projects.
+  projectCategories: [
+    { slug: "personal", title: "Personal projects", cta: "View personal projects" },
+    { slug: "course",   title: "Course projects",   cta: "View course projects" }
+  ],
+
+  // category = slug of one of the categories above; it decides which list the project appears in.
+  // desc     = short description; kept here but not shown on the site for now.
   // Each project gets its own page at project.html?p=<slug> (clicking the card opens it).
   // type = small label; bullets = highlights; links = [] until there's something to point to.
   // writeup  = paragraphs for the project page, e.g. ["First paragraph.", "Second paragraph."]
@@ -13,6 +21,7 @@ window.SITE = {
     {
       id: "PRJ-01",
       slug: "raspberry-pi-car",
+      category: "personal",
       title: "Raspberry Pi Controlled Car",
       type: "Personal project",
       year: "2024 – 2025",
@@ -32,6 +41,7 @@ window.SITE = {
     {
       id: "PRJ-02",
       slug: "buck-converter-pcb",
+      category: "course",
       title: "Buck Converter PCB",
       type: "ECE 402 course project",
       year: "2026",

@@ -4,6 +4,14 @@
   replace it with the real thing. Leave a link's href as "" to show it as "coming soon".
 */
 window.SITE = {
+  // Home page cards: one per category, linking to projects.html?c=<slug>, which lists its projects.
+  projectCategories: [
+    { slug: "personal", title: "Personal projects", cta: "View personal projects" },
+    { slug: "course",   title: "Course projects",   cta: "View course projects" }
+  ],
+
+  // category = slug of one of the categories above; it decides which list the project appears in.
+  // desc     = short description; kept here but not shown on the site for now.
   // Each project gets its own page at project.html?p=<slug> (clicking the card opens it).
   // type = small label; bullets = highlights; links = [] until there's something to point to.
   // writeup  = paragraphs for the project page, e.g. ["First paragraph.", "Second paragraph."]
@@ -13,7 +21,8 @@ window.SITE = {
     {
       id: "PRJ-01",
       slug: "raspberry-pi-car",
-      title: "Raspberry Pi Controlled Car",
+      category: "personal",
+      title: "Raspberry Pi-Controlled Car",
       type: "Personal project",
       year: "2024 – 2025",
       status: "Complete",
@@ -32,6 +41,7 @@ window.SITE = {
     {
       id: "PRJ-02",
       slug: "buck-converter-pcb",
+      category: "course",
       title: "Buck Converter PCB",
       type: "ECE 402 course project",
       year: "2026",
@@ -51,13 +61,13 @@ window.SITE = {
 
   experience: [
     {
-      dates: "Jun 2026 — Aug 2026",
+      dates: "Jun 2026 – Aug 2026",
       role: "Laboratory Assistant",
       org: "Newpark Drilling Fluids",
       bullets: [
-        "Designed a data visualization tool for 5 scientists by standardizing an Excel data-entry template with VBA, connecting it to an auto-refreshing Power BI dashboard through Power Query, and reducing manual data processing and analysis from 1 hour to under 20 minutes.",
-        "Developed a self-service macro-enabled Excel template for specialized laboratory testing equipment that converts raw instrument output into report-ready charts and summary tables; adopted by all 5 technicians and reduced reporting time from 20 to 5 minutes.",
-        "Led the redesign of laboratory chemical inventory for 1,000+ chemicals by standardizing identification and color-coded storage systems, eliminating mislabeling errors."
+        "Designed a data visualization tool for 5 scientists by standardizing an Excel data-entry template with VBA and connecting it to an auto-refreshing Power BI dashboard through Power Query, reducing manual data processing and analysis from 1 hour to under 20 minutes.",
+        "Developed a self-service, macro-enabled Excel template for specialized laboratory testing equipment that converts raw instrument output into report-ready charts and summary tables; it was adopted by all 5 technicians and reduced reporting time from 20 to 5 minutes.",
+        "Led the redesign of the laboratory chemical inventory for 1,000+ chemicals by standardizing identification and color-coded storage systems, eliminating mislabeling errors."
       ]
     }
   ],
@@ -66,14 +76,14 @@ window.SITE = {
   skills: [
     { group: "Programming", items: ["Assembly", "Python", "R", "SQL", "SystemVerilog"] },
     { group: "Data analysis", items: ["Power BI", "Tableau", "Excel", "VBA"] },
-    { group: "Engineering", items: ["CAD", "Soldering", "KiCAD", "SPICE"] },
+    { group: "Engineering", items: ["CAD", "Soldering", "KiCad", "SPICE"] },
     { group: "Build & fabrication", items: ["Raspberry Pi", "Arduino", "PCB assembly", "Manual lathe & bandsaw", "CNC machining"] }
   ],
 
   about: {
     bio: [
-      "ECE student creating at the boundary between hardware design and software architecture. I build systems engineered for speed, efficiency, and real-world impact: PCBs, design validation, embedded, FPGAs and more.",
-      "In my free time I enjoy playing sports especially basketball and pickleball, exploring the outdoors, trying new food, and watching bollywood movies."
+      "ECE student creating at the boundary between hardware design and software architecture. My focus is building systems engineered for speed, efficiency, and real-world impact.",
+      "In my free time, I enjoy playing sports (especially basketball and pickleball), exploring the outdoors, trying new food, and watching Bollywood movies."
     ],
     spec: [
       ["Name", "Ishan Paliwal"],

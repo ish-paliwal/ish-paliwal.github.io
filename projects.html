@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Ishan Paliwal</title>
+  <meta name="description" content="Portfolio of Ishan Paliwal, an Electrical & Computer Engineering student at The University of Texas at Austin.">
+  <meta name="theme-color" content="#040b0e">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040b0e'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' rx='2' fill='none' stroke='%232dd4bf' stroke-width='1.5'/%3E%3Cg stroke='%23b5e4de' stroke-width='1.5'%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+  <!-- Design tokens: single source of truth lives in the design system -->
+  <link rel="stylesheet" href="design-system/ish-portfolio/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body class="page-project">
+  <a class="skip" href="#projects">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar-row">
+      <a class="mark" href="./" aria-label="Home">IP</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
+      <nav class="topnav" id="topnav" aria-label="Sections">
+        <a href="./#projects">Projects</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#skills">Skills</a>
+        <a href="./#about">About</a>
+        <a href="./#contact">Let's Connect!</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="projects">
+    <!-- Filled in by main.js with the projects in the content.js category named by ?c=<slug> -->
+    <div class="wrap project" id="category-page" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>© <span id="year">2026</span> Ishan Paliwal · Built with Claude</p>
+      <a href="./">Back to home ↑</a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">This site uses JavaScript to render its content. Please enable it.</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

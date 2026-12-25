@@ -40,6 +40,9 @@
   --color-grid:       rgba(94, 234, 212, .04);
   --grid-size:        36px;
   --glow-card:        0 0 24px rgba(45, 212, 191, .08);
+  --color-spotlight:  rgba(255, 255, 255, .9); /* cursor glow on card borders */
+  --spotlight-size:   240px;
+  --spotlight-width:  1.5px;
   --ring-portrait:    1.5px solid rgba(45, 212, 191, .55);
   --glow-portrait:    0 0 36px rgba(45, 212, 191, .18);
 

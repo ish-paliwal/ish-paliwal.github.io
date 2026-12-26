@@ -46,6 +46,9 @@
   function points(items) {
     return h('ul', { class: 'points' }, items.map(function (b) { return h('li', { text: b }); }));
   }
+  function prose(paragraphs) {
+    return h('div', { class: 'prose' }, paragraphs.map(function (t) { return h('p', { text: t }); }));
+  }
   function projectLinks(p) {
     return (p.links || []).length ? h('div', { class: 'card-links' }, p.links.map(function (l) {
       if (!l.href) return h('span', { class: 'off', text: l.label + ' (soon)' });
@@ -146,13 +149,13 @@
       h('h1', { class: 'name', text: p.title })
     ]);
 
-    // Overview: highlights beside a facts list
+    // Overview: paragraphs (or highlights) beside a facts list
     var facts = [['Year', p.year], ['Type', p.type], ['Status', p.status]].filter(function (r) { return r[1]; });
     var overview = h('section', { class: 'project-sec reveal', 'aria-labelledby': 'h-overview' }, [
       h('h2', { class: 'sec-title', id: 'h-overview', text: 'Overview' }),
       h('div', { class: 'overview' }, [
         h('div', {}, [
-          p.bullets && p.bullets.length ? points(p.bullets) : null,
+          (p.overview || []).length ? prose(p.overview) : p.bullets && p.bullets.length ? points(p.bullets) : null,
           projectLinks(p)
         ]),
         h('div', {}, [
@@ -165,7 +168,7 @@
 
     // Write-up: paragraphs, or a placeholder until it's written
     var writeup = (p.writeup || []).length
-      ? h('div', { class: 'prose' }, p.writeup.map(function (t) { return h('p', { text: t }); }))
+      ? prose(p.writeup)
       : h('div', { class: 'placeholder' }, [h('p', { text: 'Write-up coming soon.' })]);
     var writeSec = h('section', { class: 'project-sec reveal', 'aria-labelledby': 'h-writeup' }, [
       h('h2', { class: 'sec-title', id: 'h-writeup', text: 'Write-up' }),

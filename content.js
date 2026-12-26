@@ -14,6 +14,7 @@ window.SITE = {
   // desc     = short description; kept here but not shown on the site for now.
   // Each project gets its own page at project.html?p=<slug> (clicking the card opens it).
   // type = small label; bullets = highlights; links = [] until there's something to point to.
+  // overview = paragraphs for the project page's Overview; leave it out to show the bullets there instead
   // writeup  = paragraphs for the project page, e.g. ["First paragraph.", "Second paragraph."]
   // gallery  = photos, e.g. [{ src: "media/projects/<slug>/photo-1.jpg", alt: "What the photo shows", caption: "Optional caption" }]
   // Leave writeup and gallery empty to show "coming soon" placeholders.
@@ -33,9 +34,19 @@ window.SITE = {
         "HC-SR04 ultrasonic sensor with a custom voltage divider for object detection",
         "nRF24L01 2.4 GHz link to an Arduino joystick: low-latency offline control, ~10 m range"
       ],
+      overview: [
+        "This remote-controlled car runs on a Raspberry Pi, which drives two DC motors through an L298N motor controller. A Python Flask web server streams camera footage so the car can be controlled remotely, while an HC-SR04 ultrasonic sensor, wired through a custom voltage divider, detects objects. For offline use, an nRF24L01 2.4 GHz radio links the car to an Arduino joystick, giving low-latency control at a range of about 10\u00a0m."
+      ],
       stack: ["Raspberry Pi", "Python", "Flask", "Arduino"],
       links: [],
-      writeup: [],
+      writeup: [
+        "The goal for this project was to design and build an entry-level Raspberry Pi-controlled car. I wanted to be able to drive it in two ways: over a network with a live view from the car, and offline with a handheld controller.",
+        "The Raspberry Pi is the brain of the car. Its pins can't supply enough current to run motors directly, so I used an L298N motor controller to drive the two DC motors based on signals from the Pi.",
+        "For remote driving, I wrote a web server in Python with Flask and hosted it on the Pi. It streams footage from the car's camera, so I can see where the car is going while I control it.",
+        "To detect objects, I added an HC-SR04 ultrasonic sensor, which measures distance by timing the echo of a sound pulse. The sensor sends that signal back at 5\u00a0V, but the Pi's pins are only rated for 3.3\u00a0V, so I built a voltage divider to bring it down to a safe level.",
+        "The web server depends on a network connection, so I also built an offline option: an Arduino joystick controller that talks to the car through nRF24L01 2.4 GHz transceivers. It responds with low latency and works reliably at a range of about 10\u00a0m.",
+        "This was my first engineering project, and the hardest part was debugging it. My biggest lesson was how important good wiring and good planning are."
+      ],
       gallery: []
     },
     {

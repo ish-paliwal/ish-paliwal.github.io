@@ -230,6 +230,7 @@ a:hover { color: var(--color-accent); text-decoration-color: var(--color-focus);
 .overview { display: grid; gap: var(--space-7); align-items: start; }
 @media (min-width: 760px) { .overview { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-8); } }
 .overview .points { font-size: var(--text-base); gap: var(--space-3); }
+.overview .prose { font-size: var(--text-base); }
 .overview .card-links { margin-top: var(--space-4); }
 .facts-label {
   margin: var(--space-5) 0 var(--space-3);

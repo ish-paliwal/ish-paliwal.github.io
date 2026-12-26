@@ -41,10 +41,14 @@
   --grid-size:        36px;
   --glow-card:        0 0 24px rgba(45, 212, 191, .08);
   --color-spotlight:  rgba(255, 255, 255, .9); /* cursor glow on card borders */
-  --spotlight-size:   240px;
+  --spotlight-size:   15rem;
   --spotlight-width:  1.5px;
   --ring-portrait:    1.5px solid rgba(45, 212, 191, .55);
   --glow-portrait:    0 0 36px rgba(45, 212, 191, .18);
+
+  /* Scale: every size is in rem, so this one value enlarges the whole site in proportion.
+     16px up to ~940px wide (phones and tablets), ~21px at 1536px, 26px at most. */
+  --root-size: clamp(100%, 50% + .85vw, 162.5%);
 
   /* Type — Inter only, two working weights */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -70,18 +74,18 @@
   --track-eyebrow: .08em; /* small all-caps labels only */
   --track-serif: -.01em;
 
-  /* Spacing — 4px base */
-  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
-  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
-  --space-9: 96px; --space-10: 128px;
-  --gutter: clamp(20px, 5vw, 48px);
+  /* Spacing — 4px base, in rem so it scales with --root-size */
+  --space-1: .25rem;  --space-2: .5rem;  --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem;
+  --space-9: 6rem; --space-10: 8rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
   --measure: 62ch;
-  --container: 960px;
+  --container: 60rem;
 
   /* Shape — hairlines, with a soft teal glow on hover */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: .375rem;
+  --radius-md: .625rem;
+  --radius-lg: .875rem;
   --hairline: 1px solid var(--color-border);
 
   /* Motion */

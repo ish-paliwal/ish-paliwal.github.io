@@ -35,17 +35,17 @@ window.SITE = {
         "nRF24L01 2.4 GHz link to an Arduino joystick: low-latency offline control, ~10 m range"
       ],
       overview: [
-        "This remote-controlled car runs on a Raspberry Pi, which drives two DC motors through an L298N motor controller. A Python Flask web server streams camera footage so the car can be controlled remotely, while an HC-SR04 ultrasonic sensor, wired through a custom voltage divider, detects objects. For offline use, an nRF24L01 2.4 GHz radio links the car to an Arduino joystick, giving low-latency control at a range of about 10\u00a0m."
+        "This is a remote-controlled car that runs on a Raspberry Pi, with an L298N motor controller driving its two DC motors. A Python Flask web server streams the camera footage so I can drive it remotely, and an HC-SR04 ultrasonic sensor, wired through a voltage divider I built, detects objects. I can also drive it offline with an Arduino joystick, which talks to the car over an nRF24L01 2.4 GHz radio with low latency and a range of about 10\u00a0m."
       ],
       stack: ["Raspberry Pi", "Python", "Flask", "Arduino"],
       links: [],
       writeup: [
-        "The goal for this project was to design and build an entry-level Raspberry Pi-controlled car. I wanted to be able to drive it in two ways: over a network with a live view from the car, and offline with a handheld controller.",
-        "The Raspberry Pi is the brain of the car. Its pins can't supply enough current to run motors directly, so I used an L298N motor controller to drive the two DC motors based on signals from the Pi.",
-        "For remote driving, I wrote a web server in Python with Flask and hosted it on the Pi. It streams footage from the car's camera, so I can see where the car is going while I control it.",
-        "To detect objects, I added an HC-SR04 ultrasonic sensor, which measures distance by timing the echo of a sound pulse. The sensor sends that signal back at 5\u00a0V, but the Pi's pins are only rated for 3.3\u00a0V, so I built a voltage divider to bring it down to a safe level.",
-        "The web server depends on a network connection, so I also built an offline option: an Arduino joystick controller that talks to the car through nRF24L01 2.4 GHz transceivers. It responds with low latency and works reliably at a range of about 10\u00a0m.",
-        "This was my first engineering project, and the hardest part was debugging it. My biggest lesson was how important good wiring and good planning are."
+        "The goal for this project was to design and build an entry-level Raspberry Pi-controlled car. I wanted to be able to drive it two ways: over a network with a live view from the car, and offline with a handheld controller.",
+        "The Raspberry Pi runs everything on the car, but its pins can't supply enough current to power motors directly. I used an L298N motor controller to drive the two DC motors based on signals from the Pi.",
+        "For remote driving, I wrote a web server in Python with Flask and hosted it on the Pi. It streams footage from the car's camera, so I can see where I'm going while I drive.",
+        "To detect objects, I added an HC-SR04 ultrasonic sensor, which measures distance by timing the echo of a sound pulse. The sensor sends its signal back at 5\u00a0V, but the Pi's pins are only rated for 3.3\u00a0V, so I built a voltage divider to bring it down to a safe level.",
+        "The web server needs a network connection, so I also built an Arduino joystick controller for driving offline. It talks to the car through nRF24L01 2.4 GHz transceivers, responds quickly, and works from about 10\u00a0m away.",
+        "This was my first engineering project, and the hardest part was debugging it. The biggest thing I learned was how much good wiring and good planning matter."
       ],
       gallery: []
     },
@@ -63,9 +63,21 @@ window.SITE = {
         "Recorded switching and output waveforms at 50–100 kHz across PWM duty cycles",
         "Tested op-amp operation at 5 V and 16 V inputs; calculated load currents from amplifier measurements"
       ],
-      stack: ["PCB design", "Power electronics", "MOSFET", "Op-amp"],
+      overview: [
+        "This is a buck converter, a circuit that steps a higher DC voltage down to a lower one. I designed the schematic and the PCB, which has a MOSFET power stage, a gate driver, an LC filter, and an op-amp circuit. After assembling the board, I recorded its switching and output waveforms at 50–100\u00a0kHz with different PWM duty cycles. I also tested the op-amp circuit with 5\u00a0V and 16\u00a0V inputs and used its output to calculate the load current."
+      ],
+      stack: ["KiCad", "MOSFET", "Op-Amps", "Routing"],
       links: [],
-      writeup: [],
+      writeup: [
+        "This was my final project for ECE 402. The goal was to design, build, and test a buck converter, which takes in one voltage and puts out a lower one. You can do that with a resistor divider too, but it wastes a lot of power as heat. A buck converter switches the input on and off instead, and in practice that can be over 90% efficient.",
+        "The power stage has two CSD18534KCS N-channel MOSFETs and a TPS2832 gate driver that takes in a PWM signal. The MOSFETs take turns connecting the switching node to the input and to ground, which makes a square wave. A 100\u00a0µH inductor and a 1\u00a0µF capacitor then smooth it into a steady output. The duty cycle of the PWM signal sets the output voltage, so a 50% duty cycle should ideally give half the input.",
+        "To measure the load current, I used a 0.5\u00a0Ω sense resistor and a TLV2372 op-amp. The voltage across the resistor is tiny, so the op-amp makes it 5 times bigger. I could then divide the op-amp's output by 5, and by the resistor value, to get the current.",
+        "I designed the PCB myself in KiCad. It has two layers and 16 test points, which made it easy to probe the signals I cared about. I didn't really follow any routing principles when I laid it out. I just tried to make sure all of the nets were connected.",
+        "A lab partner helped me solder and test the board. We did it in three stages so we could check each part before adding the next. First, we looked at the gate driver and switching waveforms on an oscilloscope. Then we added the output filter and compared the output at 50 and 100\u00a0kHz with 20% and 50% duty cycles. Last, we added the op-amp, connected a 10\u00a0Ω load, and calculated the load current with 5\u00a0V and 16\u00a0V inputs.",
+        "With a 5\u00a0V input, the results were close to what we expected. The output averaged about 2.4\u00a0V at a 50% duty cycle and about 1\u00a0V at 20%, where the ideal values are 2.5\u00a0V and 1\u00a0V. Going from 50 to 100\u00a0kHz cut the output ripple by at least half. With the 10\u00a0Ω load, we calculated a current of 256\u00a0mA, and the theoretical value was 250\u00a0mA.",
+        "The hardest part was figuring out how to route the board. Once I had the actual PCB in front of me, I realized I hadn't made the best choices. Next time, I'd plan the layout around good routing principles from the start. We also messed up some of the soldering, but I was able to fix it pretty easily.",
+        "My biggest takeaway was that if you stick to the fundamentals and follow the right procedures, your design should work. I also learned to take current limits seriously in power electronics, because going over them can fry ICs and other components."
+      ],
       gallery: []
     }
   ],

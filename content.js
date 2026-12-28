@@ -7,7 +7,8 @@ window.SITE = {
   // Home page cards: one per category, linking to projects.html?c=<slug>, which lists its projects.
   projectCategories: [
     { slug: "personal", title: "Personal projects", cta: "View personal projects" },
-    { slug: "course",   title: "Course projects",   cta: "View course projects" }
+    { slug: "course",   title: "Course projects",   cta: "View course projects" },
+    { slug: "career",   title: "Career projects",   cta: "View career projects" }
   ],
 
   // category = slug of one of the categories above; it decides which list the project appears in.

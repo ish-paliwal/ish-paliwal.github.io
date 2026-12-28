@@ -56,7 +56,7 @@ Source of truth. Tokens live in `tokens.css`; components live in `../../styles.c
 ## Components
 - **Button**: 44px min height, 6px radius. Primary = solid teal, dark text, brightens on hover. Secondary = teal outline, faint teal fill on hover. Ghost = text, teal on hover.
 - **Chip**: pill, dark translucent fill, muted teal border, mono 12px. A tag too long for its box wraps.
-- **Card** (project category, project, skill group): glass surface, hairline; hover brightens the border and adds the glow. Clickable cards also scale to 1.03 (off for touch and reduced motion).
+- **Card** (project category, project, skill group): glass surface, hairline; hover brightens the border and adds the glow. Clickable cards also scale to 1.03 (off for touch and reduced motion). Home page category cards stack, then sit three across from 960px with 1.3rem titles.
 - **Cursor spotlight**: white glow that follows the mouse along the borders of cards and skill groups, never the inside. Targets are listed at the top of `spotlight.js`; look is set by `--color-spotlight`, `--spotlight-size` and `--spotlight-width`. Off for touch and reduced motion.
 - **List row**: 52px, top hairline, label left / value right, value turns teal on hover.
 - **Job row**: 180px date column + content, hairline divider.

@@ -155,7 +155,12 @@ a:hover { color: var(--color-accent); text-decoration-color: var(--color-focus);
 .points li::before { content: '–'; position: absolute; left: 0; color: var(--color-text-faint); }
 
 /* Projects */
-.cards { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr)); }
+.cards { display: grid; gap: var(--space-4); }
+/* home page categories: stacked, then three across once each title fits on one line */
+@media (min-width: 960px) {
+  #projects-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #projects-list h3 { font-size: 1.3rem; }
+}
 .cards--list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); }
 .card {
   display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5);

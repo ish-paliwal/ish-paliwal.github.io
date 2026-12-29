@@ -98,7 +98,7 @@ window.SITE = {
 
   // Skill groups, shown as chips.
   skills: [
-    { group: "Programming", items: ["Assembly", "Python", "R", "SQL", "SystemVerilog"] },
+    { group: "Programming", items: ["Assembly", "Python", "R", "SQL", "Verilog"] },
     { group: "Data analysis", items: ["Power BI", "Tableau", "Excel", "VBA"] },
     { group: "Engineering", items: ["CAD", "Soldering", "KiCad", "SPICE"] },
     { group: "Build & fabrication", items: ["Raspberry Pi", "Arduino", "PCB assembly", "Manual lathe & bandsaw", "CNC machining"] }

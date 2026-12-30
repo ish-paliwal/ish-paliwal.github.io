@@ -74,7 +74,9 @@
     // One card per project category; each opens that category's list
     $('projects-list').appendChild(frag(S.projectCategories, function (c, i) {
       var n = inCategory(c).length;
-      return linkCard([pad(i + 1), n + (n === 1 ? ' project' : ' projects')], c.cta + ' →', categoryUrl(c));
+      return linkCard([pad(i + 1), n + (n === 1 ? ' project' : ' projects')], c.cta + ' →', categoryUrl(c), [
+        c.blurb ? h('p', { class: 'card-blurb', text: c.blurb }) : null
+      ]);
     }));
 
     $('experience-list').appendChild(frag(S.experience, function (e) {

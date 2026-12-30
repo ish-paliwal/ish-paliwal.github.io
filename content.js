@@ -79,7 +79,11 @@ window.SITE = {
         "The hardest part was figuring out how to route the board. Once I had the actual PCB in front of me, I realized I hadn't made the best choices. Next time, I'd plan the layout around good routing principles from the start. We also messed up some of the soldering, but I was able to fix it pretty easily.",
         "My biggest takeaway was that if you stick to the fundamentals and follow the right procedures, your design should work. I also learned to take current limits seriously in power electronics, because going over them can fry ICs and other components."
       ],
-      gallery: []
+      gallery: [
+        { src: "media/projects/buck-converter-pcb/board.jpg", alt: "Assembled green buck converter PCB with labeled test points, inductor, MOSFETs, screw terminals, a BNC connector for PWM input, and a yellow jumper wire", caption: "The assembled board" },
+        { src: "media/projects/buck-converter-pcb/switching-waveforms.jpg", alt: "Oscilloscope screen showing two square waves at 50 kHz, one high while the other is low", caption: "Low (Yellow) and High (Blue) Gate Driver waveforms connecting MOSFETs" },
+        { src: "media/projects/buck-converter-pcb/triangle-waveform.jpg", alt: "Oscilloscope screen showing a triangular waveform at 50 kHz with two time cursors", caption: "Output voltage at 5 V with 50 kHz triangle ripple waveform" }
+      ]
     }
   ],
 

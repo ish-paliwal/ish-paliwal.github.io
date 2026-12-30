@@ -6,9 +6,12 @@
 window.SITE = {
   // Home page cards: one per category, linking to projects.html?c=<slug>, which lists its projects.
   projectCategories: [
-    { slug: "personal", title: "Personal projects", cta: "View personal projects" },
-    { slug: "course",   title: "Course projects",   cta: "View course projects" },
-    { slug: "career",   title: "Career projects",   cta: "View career projects" }
+    { slug: "personal", title: "Personal projects", cta: "View personal projects",
+      blurb: "A collection of personal projects I've worked on over the years." },
+    { slug: "course",   title: "Course projects",   cta: "View course projects",
+      blurb: "Projects I've collaborated on during my time at UT Austin." },
+    { slug: "career",   title: "Career projects",   cta: "View career projects",
+      blurb: "Brief descriptions of projects I've engineered while working in the industry." }
   ],
 
   // category = slug of one of the categories above; it decides which list the project appears in.
@@ -82,7 +85,7 @@ window.SITE = {
       gallery: [
         { src: "media/projects/buck-converter-pcb/board.jpg", alt: "Assembled green buck converter PCB with labeled test points, inductor, MOSFETs, screw terminals, a BNC connector for PWM input, and a yellow jumper wire", caption: "The assembled board" },
         { src: "media/projects/buck-converter-pcb/switching-waveforms.jpg", alt: "Oscilloscope screen showing two square waves at 50 kHz, one high while the other is low", caption: "Low (Yellow) and High (Blue) Gate Driver waveforms connecting MOSFETs" },
-        { src: "media/projects/buck-converter-pcb/triangle-waveform.jpg", alt: "Oscilloscope screen showing a triangular waveform at 50 kHz with two time cursors", caption: "Output voltage at 5 V with 50 kHz triangle ripple waveform" }
+        { src: "media/projects/buck-converter-pcb/triangle-waveform.jpg", alt: "Oscilloscope screen showing a triangular waveform at 50 kHz with two time cursors", caption: "Output voltage ripple at 50 kHz with a 5 V input" }
       ]
     }
   ],
